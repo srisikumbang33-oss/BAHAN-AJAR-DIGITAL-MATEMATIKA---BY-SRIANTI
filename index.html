@@ -1,0 +1,2067 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Matematika Seru: Belajar Penjumlahan dan Pengurangan sampai 20</title>
+  
+  <!-- Memuat Google Fonts yang ramah anak & mudah dibaca (Fredoka & Nunito) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Memuat Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Konfigurasi Warna & Font Tailwind -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Fredoka', 'sans-serif'],
+            sans: ['Nunito', 'sans-serif'],
+          },
+          colors: {
+            cream: '#FFFDF7',
+            skysoft: '#E0F2FE',
+            skyvivid: '#38BDF8',
+            lemonsoft: '#FEF9C3',
+            lemonvivid: '#FACC15',
+            mintsoft: '#DCFCE7',
+            mintvivid: '#34D399',
+            peachysoft: '#FFEDD5',
+            peachyvivid: '#FB923C',
+            ink: '#1E293B',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Gaya Dasar Buku Digital Modern */
+    body {
+      background-color: #E2E8F0;
+      background-image: radial-gradient(#CBD5E1 1.5px, transparent 1.5px);
+      background-size: 24px 24px;
+      font-family: 'Nunito', sans-serif;
+      color: #1E293B;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    /* Kontainer Halaman Buku Menyerupai Proporsi A4 Portrait */
+    .book-page-sheet {
+      max-width: 860px;
+      min-height: 1020px;
+      background-color: #FFFDF7;
+      border-radius: 28px;
+      box-shadow: 0 20px 45px -12px rgba(15, 23, 42, 0.16), 0 0 0 1px rgba(148, 163, 184, 0.25);
+      position: relative;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+
+    /* Efek Tepi Buku di Layar Besar */
+    @media (min-width: 768px) {
+      .book-page-sheet::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 16px;
+        bottom: 16px;
+        width: 14px;
+        background: linear-gradient(90deg, rgba(148,163,184,0.22) 0%, rgba(255,255,255,0) 100%);
+        border-top-left-radius: 28px;
+        border-bottom-left-radius: 28px;
+        pointer-events: none;
+      }
+    }
+
+    /* Animasi Halus Pergantian Halaman */
+    .page-fade-in {
+      animation: pageEnter 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes pageEnter {
+      from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.99);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* Animasi Benda Melompat / Muncul */
+    @keyframes popBounce {
+      0% { transform: scale(0.5); opacity: 0; }
+      70% { transform: scale(1.12); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .animate-pop {
+      animation: popBounce 0.35s ease-out forwards;
+    }
+
+    /* Gaya Tombol 3D Ramah Anak */
+    .btn-playful {
+      transition: all 0.15s ease;
+      box-shadow: 0 4px 0 rgba(15, 23, 42, 0.16);
+    }
+    .btn-playful:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 0 rgba(15, 23, 42, 0.18);
+    }
+    .btn-playful:active:not(:disabled) {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 rgba(15, 23, 42, 0.16);
+    }
+    .btn-playful:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* Coretan pada Benda yang Diambil (Pengurangan) */
+    .crossed-item {
+      position: relative;
+      opacity: 0.48;
+      filter: grayscale(35%);
+    }
+    .crossed-item::after {
+      content: "✕";
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #EF4444;
+      font-weight: 900;
+      font-size: 1.5rem;
+      text-shadow: 0 1px 2px rgba(255,255,255,0.9);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between pb-24">
+
+  <!-- ===================================================================== -->
+  <!-- KONFIGURASI TAUTAN E-MODUL FLIPBOOK (MUDAH DIEDIT GURU)                -->
+  <!-- ===================================================================== -->
+  <script>
+    // =========================================================================
+    // GANTI TAUTAN FLIPBOOK ANDA DI SINI:
+    // Contoh: let FLIPBOOK_URL = "https://online.fliphtml5.com/xxxxx/yyyy/";
+    // Biarkan string kosong "" jika tautan belum dimasukkan.
+    // =========================================================================
+    let FLIPBOOK_URL = "";
+  </script>
+
+  <!-- ===================================================================== -->
+  <!-- BILAH ATAS BUKU DIGITAL (HEADER NAVIGASI & PROGRESS)                  -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-4xl mx-auto px-3 sm:px-6 py-2.5 flex items-center justify-between gap-2">
+      <!-- Tombol Beranda & Daftar Isi -->
+      <div class="flex items-center gap-2">
+        <button onclick="goToPage(1)" title="Ke Halaman Sampul" class="btn-playful flex items-center gap-1.5 px-3 py-2 rounded-xl bg-skysoft text-sky-900 font-bold text-sm border border-sky-200">
+          <svg class="w-4 h-4 text-sky-600" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+          <span class="hidden sm:inline">Beranda</span>
+        </button>
+
+        <button onclick="toggleTocModal(true)" title="Buka Daftar Isi" class="btn-playful flex items-center gap-1.5 px-3 py-2 rounded-xl bg-lemonsoft text-amber-900 font-bold text-sm border border-amber-200">
+          <svg class="w-4 h-4 text-amber-600" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h10"/></svg>
+          <span>Daftar Isi</span>
+        </button>
+      </div>
+
+      <!-- Judul Ringkas & Indikator Halaman -->
+      <div class="flex-1 text-center px-2">
+        <p class="text-xs sm:text-sm font-display font-bold text-slate-700 truncate">Matematika Kelas I SD • Bilangan sampai 20</p>
+        <div class="w-full max-w-xs mx-auto bg-slate-200 h-2 rounded-full mt-1 overflow-hidden">
+          <div id="top-progress-bar" class="bg-gradient-to-r from-sky-400 via-emerald-400 to-amber-400 h-full rounded-full transition-all duration-300" style="width: 8.33%;"></div>
+        </div>
+      </div>
+
+      <!-- Nomor Halaman -->
+      <div class="flex items-center gap-1.5 bg-mintsoft border border-emerald-200 px-3 py-1.5 rounded-xl">
+        <span class="text-xs font-bold text-emerald-800">Hal.</span>
+        <span id="page-indicator" class="font-display font-bold text-base text-emerald-900">1 / 12</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- AREA UTAMA HALAMAN BUKU DIGITAL (A4 PORTRAIT CONTAINER)               -->
+  <!-- ===================================================================== -->
+  <main class="flex-1 px-3 sm:px-6 pt-5 pb-8 flex justify-center items-start">
+    <div id="book-container" class="book-page-sheet w-full p-5 sm:p-9 md:p-11 flex flex-col justify-between">
+      <!-- Konten halaman aktif akan dirender secara dinamis di sini -->
+      <div id="page-content" class="flex-1"></div>
+
+      <!-- Footer Nomor Halaman di Dalam Lembar Buku -->
+      <div class="mt-8 pt-4 border-t border-slate-200/80 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm text-slate-500 font-semibold">
+        <span>Matematika Seru • Fase A Kelas I SD • Penyusun: <strong class="text-slate-700">Srianti (24129293)</strong></span>
+        <span id="sheet-footer-num" class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 font-display">Halaman 1</span>
+      </div>
+    </div>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- BILAH NAVIGASI BAWAH (TOMBOL SEBELUMNYA & SELANJUTNYA)                 -->
+  <!-- ===================================================================== -->
+  <footer class="fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur border-t border-slate-200 py-3 px-4 shadow-lg">
+    <div class="max-w-3xl mx-auto flex items-center justify-between gap-4">
+      <button id="btn-prev" onclick="prevPage()" class="btn-playful flex items-center gap-2 px-4 sm:px-6 py-2.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-display font-bold text-sm sm:text-base border border-slate-300">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+        <span>Sebelumnya</span>
+      </button>
+
+      <!-- Titik Indikator Halaman Cepat (Desktop) -->
+      <div id="page-dots" class="hidden md:flex items-center gap-1.5"></div>
+
+      <button id="btn-next" onclick="nextPage()" class="btn-playful flex items-center gap-2 px-5 sm:px-7 py-2.5 rounded-2xl bg-sky-500 hover:bg-sky-600 text-white font-display font-bold text-sm sm:text-base border border-sky-600">
+        <span>Selanjutnya</span>
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+      </button>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL DAFTAR ISI                                                      -->
+  <!-- ===================================================================== -->
+  <div id="toc-modal" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-cream w-full max-w-xl rounded-3xl shadow-2xl border-2 border-sky-200 overflow-hidden max-h-[88vh] flex flex-col">
+      <div class="bg-skysoft px-6 py-4 flex items-center justify-between border-b border-sky-200">
+        <div class="flex items-center gap-2.5">
+          <span class="text-2xl">📖</span>
+          <h2 class="text-xl font-display font-bold text-sky-950">Daftar Isi Buku Belajar</h2>
+        </div>
+        <button onclick="toggleTocModal(false)" class="w-9 h-9 rounded-full bg-white text-slate-600 hover:text-slate-900 font-bold flex items-center justify-center shadow-sm">✕</button>
+      </div>
+      <div id="toc-list" class="p-5 overflow-y-auto space-y-2.5"></div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL UMPAN BALIK / PESAN RAMAH ANAK (PENGGANTI ALERT)                -->
+  <!-- ===================================================================== -->
+  <div id="feedback-modal" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-md rounded-3xl shadow-2xl border-4 border-amber-300 p-6 text-center animate-pop">
+      <div id="modal-emoji" class="text-5xl mb-3">🌟</div>
+      <h3 id="modal-title" class="text-2xl font-display font-bold text-slate-800 mb-2">Hebat Sekali!</h3>
+      <p id="modal-body" class="text-base text-slate-600 mb-5 leading-relaxed"></p>
+      <button onclick="closeFeedbackModal()" class="btn-playful px-7 py-3 rounded-2xl bg-emerald-500 text-white font-display font-bold text-base">Oke, Mengerti!</button>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- LOGIKA APLIKASI, ILUSTRASI SVG AKURAT, & KONTEN 12 HALAMAN            -->
+  <!-- ===================================================================== -->
+  <script>
+    // =========================================================================
+    // 1. DATA STRUKTUR HALAMAN BUKU
+    // =========================================================================
+    const PAGES_META = [
+      { num: 1, title: "Sampul Buku Digital", badge: "Pembuka", color: "bg-skysoft text-sky-900" },
+      { num: 2, title: "Identitas, Kata Pengantar & Petunjuk", badge: "Pembuka", color: "bg-skysoft text-sky-900" },
+      { num: 3, title: "Tujuan Pembelajaran", badge: "Pembuka", color: "bg-skysoft text-sky-900" },
+      { num: 4, title: "Mengenal Bilangan 1 sampai 20", badge: "Mengamati", color: "bg-lemonsoft text-amber-900" },
+      { num: 5, title: "Memahami Konsep Penjumlahan (+)", badge: "Memahami", color: "bg-mintsoft text-emerald-900" },
+      { num: 6, title: "Simulasi Penjumlahan & Garis Bilangan", badge: "Mencoba", color: "bg-mintsoft text-emerald-900" },
+      { num: 7, title: "Memahami Konsep Pengurangan (−)", badge: "Memahami", color: "bg-peachysoft text-orange-900" },
+      { num: 8, title: "Simulasi Pengurangan & Garis Bilangan", badge: "Mencoba", color: "bg-peachysoft text-orange-900" },
+      { num: 9, title: "Penerapan Soal Cerita Sehari-hari", badge: "Menerapkan", color: "bg-skysoft text-sky-900" },
+      { num: 10, title: "Aktivitas Interaktif: Ayo Berlatih!", badge: "Berlatih", color: "bg-lemonsoft text-amber-900" },
+      { num: 11, title: "Evaluasi Pembelajaran & Kunci Guru", badge: "Evaluasi", color: "bg-peachysoft text-orange-900" },
+      { num: 12, title: "Rangkuman, Refleksi & E-Modul Flipbook", badge: "Merefleksikan", color: "bg-mintsoft text-emerald-900" }
+    ];
+
+    let currentPage = 1;
+    const totalPages = PAGES_META.length;
+
+    // =========================================================================
+    // 2. BANK ILUSTRASI SVG OBJEK KONKRET (100% AKURAT JUMLAHNYA)
+    // =========================================================================
+    const OBJECT_SVGS = {
+      apple_red: `
+        <svg viewBox="0 0 48 48" class="w-9 h-9 sm:w-10 sm:h-10 inline-block select-none">
+          <path d="M24 12 C24 7, 29 5, 31 6" stroke="#78350F" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <path d="M24 12 C19 7, 13 8, 14 13 C17 14, 21 14, 24 12 Z" fill="#22C55E"/>
+          <path d="M24 14 C16 12, 9 18, 10 28 C11 37, 18 42, 24 40 C30 42, 37 37, 38 28 C39 18, 32 12, 24 14 Z" fill="#EF4444"/>
+          <ellipse cx="16" cy="22" rx="2.5" ry="4.5" transform="rotate(-20 16 22)" fill="#FCA5A5" opacity="0.75"/>
+        </svg>`,
+      apple_green: `
+        <svg viewBox="0 0 48 48" class="w-9 h-9 sm:w-10 sm:h-10 inline-block select-none">
+          <path d="M24 12 C24 7, 29 5, 31 6" stroke="#78350F" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <path d="M24 12 C19 7, 13 8, 14 13 C17 14, 21 14, 24 12 Z" fill="#15803D"/>
+          <path d="M24 14 C16 12, 9 18, 10 28 C11 37, 18 42, 24 40 C30 42, 37 37, 38 28 C39 18, 32 12, 24 14 Z" fill="#22C55E"/>
+          <ellipse cx="16" cy="22" rx="2.5" ry="4.5" transform="rotate(-20 16 22)" fill="#BBF7D0" opacity="0.8"/>
+        </svg>`,
+      orange: `
+        <svg viewBox="0 0 48 48" class="w-9 h-9 sm:w-10 sm:h-10 inline-block select-none">
+          <circle cx="24" cy="26" r="15" fill="#F97316"/>
+          <path d="M24 11 C25 7, 30 6, 33 9 C30 12, 26 12, 24 11 Z" fill="#22C55E"/>
+          <circle cx="18" cy="21" r="2.2" fill="#FDBA74"/>
+          <circle cx="29" cy="30" r="1" fill="#C2410C"/>
+          <circle cx="21" cy="32" r="1" fill="#C2410C"/>
+        </svg>`,
+      pencil: `
+        <svg viewBox="0 0 48 48" class="w-9 h-9 sm:w-10 sm:h-10 inline-block select-none">
+          <g transform="rotate(35 24 24)">
+            <rect x="19" y="8" width="10" height="6" rx="2" fill="#F472B6"/>
+            <rect x="19" y="14" width="10" height="20" fill="#FACC15"/>
+            <line x1="22" y1="14" x2="22" y2="34" stroke="#EAB308" stroke-width="1.5"/>
+            <line x1="26" y1="14" x2="26" y2="34" stroke="#EAB308" stroke-width="1.5"/>
+            <polygon points="19,34 29,34 24,43" fill="#FDE68A"/>
+            <polygon points="22.3,40 25.7,40 24,43" fill="#1E293B"/>
+          </g>
+        </svg>`,
+      balloon: `
+        <svg viewBox="0 0 48 48" class="w-9 h-9 sm:w-10 sm:h-10 inline-block select-none">
+          <path d="M24 34 Q22 39 25 44" stroke="#64748B" stroke-width="2" fill="none"/>
+          <polygon points="22,34 26,34 24,31" fill="#0284C7"/>
+          <ellipse cx="24" cy="19" rx="11" ry="13" fill="#38BDF8"/>
+          <ellipse cx="20" cy="14" rx="2.5" ry="4" transform="rotate(-20 20 14)" fill="#E0F2FE" opacity="0.8"/>
+        </svg>`,
+      candy: `
+        <svg viewBox="0 0 48 48" class="w-9 h-9 sm:w-10 sm:h-10 inline-block select-none">
+          <polygon points="8,16 16,24 8,32" fill="#F43F5E"/>
+          <polygon points="40,16 32,24 40,32" fill="#F43F5E"/>
+          <circle cx="24" cy="24" r="10" fill="#FB7185"/>
+          <path d="M18 18 Q24 24 30 18" stroke="#FFE4E6" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <path d="M18 29 Q24 23 30 29" stroke="#FFE4E6" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        </svg>`,
+      book: `
+        <svg viewBox="0 0 48 48" class="w-9 h-9 sm:w-10 sm:h-10 inline-block select-none">
+          <rect x="11" y="8" width="26" height="32" rx="4" fill="#3B82F6"/>
+          <rect x="15" y="8" width="22" height="32" rx="3" fill="#60A5FA"/>
+          <rect x="19" y="14" width="14" height="6" rx="1.5" fill="#FEF9C3"/>
+          <line x1="11" y1="35" x2="37" y2="35" stroke="#EFF6FF" stroke-width="3"/>
+        </svg>`,
+      marble: `
+        <svg viewBox="0 0 48 48" class="w-9 h-9 sm:w-10 sm:h-10 inline-block select-none">
+          <circle cx="24" cy="24" r="14" fill="#10B981"/>
+          <path d="M15 24 C19 16, 29 16, 33 24 C29 32, 19 32, 15 24 Z" fill="#6EE7B7" opacity="0.7"/>
+          <circle cx="19" cy="18" r="3" fill="#FFFFFF" opacity="0.85"/>
+        </svg>`,
+      star: `
+        <svg viewBox="0 0 48 48" class="w-9 h-9 sm:w-10 sm:h-10 inline-block select-none">
+          <polygon points="24,6 29.5,17.5 42,19.2 33,28 35.2,40.5 24,34.5 12.8,40.5 15,28 6,19.2 18.5,17.5" fill="#FACC15" stroke="#EAB308" stroke-width="2" stroke-linejoin="round"/>
+        </svg>`
+    };
+
+    // Helper merender sejumlah N benda SVG secara akurat
+    function renderItems(type, count, crossedCount = 0) {
+      let html = '';
+      for (let i = 0; i < count; i++) {
+        // Jika crossedCount > 0, tandai benda-benda di bagian akhir sebagai diambil
+        const isCrossed = crossedCount > 0 && i >= (count - crossedCount);
+        html += `<div class="inline-flex items-center justify-center transition-all ${isCrossed ? 'crossed-item' : ''}" title="Benda ke-${i + 1}">${OBJECT_SVGS[type]}</div>`;
+      }
+      return html;
+    }
+
+    // =========================================================================
+    // 3. DATA BILANGAN 1 SAMPAI 20 (HALAMAN 4)
+    // =========================================================================
+    const NUMBERS_1_20 = [
+      { n: 1, word: "satu" }, { n: 2, word: "dua" }, { n: 3, word: "tiga" }, { n: 4, word: "empat" }, { n: 5, word: "lima" },
+      { n: 6, word: "enam" }, { n: 7, word: "tujuh" }, { n: 8, word: "delapan" }, { n: 9, word: "sembilan" }, { n: 10, word: "sepuluh" },
+      { n: 11, word: "sebelas" }, { n: 12, word: "dua belas" }, { n: 13, word: "tiga belas" }, { n: 14, word: "empat belas" }, { n: 15, word: "lima belas" },
+      { n: 16, word: "enam belas" }, { n: 17, word: "tujuh belas" }, { n: 18, word: "delapan belas" }, { n: 19, word: "sembilan belas" }, { n: 20, word: "dua puluh" }
+    ];
+
+    // State aktivitas "Hitung Benda di Sekitar Kita" (Halaman 4)
+    const COUNTING_TASKS = [
+      { id: 0, label: "Pensil Warna di Meja", type: "pencil", count: 7, options: [6, 7, 8], clicked: [], solved: false },
+      { id: 1, label: "Kelereng di Kotak", type: "marble", count: 12, options: [11, 12, 14], clicked: [], solved: false },
+      { id: 2, label: "Apel Merah di Keranjang", type: "apple_red", count: 15, options: [13, 15, 16], clicked: [], solved: false },
+      { id: 3, label: "Balon Biru Ceria", type: "balloon", count: 19, options: [18, 19, 20], clicked: [], solved: false }
+    ];
+
+    // =========================================================================
+    // 4. STATE SIMULASI INTERAKTIF (HALAMAN 6 & HALAMAN 8)
+    // =========================================================================
+    let simAddState = { a: 4, b: 3, type: 'apple_red', combined: false };
+    let lineAddState = { start: 5, jump: 4, currentPos: 5, animating: false };
+
+    let simSubState = { total: 9, take: 4, type: 'orange', taken: false };
+    let lineSubState = { start: 11, jump: 4, currentPos: 11, animating: false };
+
+    // =========================================================================
+    // 5. DATA AKTIVITAS HALAMAN 10
+    // =========================================================================
+    const ACT1_DATA = [
+      { id: 'a1_1', type: 'orange', count: 9, answer: 9, choices: [8, 9, 10], userChoice: null },
+      { id: 'a1_2', type: 'candy', count: 14, answer: 14, choices: [12, 14, 15], userChoice: null },
+      { id: 'a1_3', type: 'star', count: 17, answer: 17, choices: [16, 17, 18], userChoice: null }
+    ];
+
+    const ACT2_DATA = [
+      { id: 'a2_1', textBefore: '7 + 5 = ', textAfter: '', answer: 12, choices: [11, 12, 13], userChoice: null },
+      { id: 'a2_2', textBefore: '13 − 4 = ', textAfter: '', answer: 9, choices: [8, 9, 10], userChoice: null },
+      { id: 'a2_3', textBefore: '6 + ', textAfter: ' = 10', answer: 4, choices: [3, 4, 5], userChoice: null },
+      { id: 'a2_4', textBefore: '11 − ', textAfter: ' = 7', answer: 4, choices: [4, 5, 6], userChoice: null }
+    ];
+
+    const ACT3_DATA = [
+      {
+        id: 'a3_1',
+        desc: '5 apel merah digabung dengan 6 apel hijau',
+        visual: () => `<div class="flex flex-wrap items-center justify-center gap-2">${renderItems('apple_red', 5)} <span class="text-2xl font-display font-bold text-emerald-600">+</span> ${renderItems('apple_green', 6)}</div>`,
+        answer: '5 + 6 = 11',
+        choices: ['5 + 6 = 11', '11 − 5 = 6', '5 + 5 = 10'],
+        userChoice: null
+      },
+      {
+        id: 'a3_2',
+        desc: '10 balon biru, 3 balon diambil/meletus',
+        visual: () => `<div class="flex flex-wrap items-center justify-center gap-1">${renderItems('balloon', 10, 3)}</div>`,
+        answer: '10 − 3 = 7',
+        choices: ['10 + 3 = 13', '10 − 3 = 7', '7 − 3 = 4'],
+        userChoice: null
+      }
+    ];
+
+    const ACT4_DATA = [
+      {
+        id: 'a4_1',
+        beforeLabel: 'Awal: 9 apel',
+        afterLabel: 'Sekarang: 13 apel (bertambah 4)',
+        beforeVisual: () => renderItems('apple_red', 9),
+        afterVisual: () => renderItems('apple_red', 13),
+        equation: '9 [ ? ] 4 = 13',
+        answer: '+',
+        userChoice: null
+      },
+      {
+        id: 'a4_2',
+        beforeLabel: 'Awal: 12 jeruk',
+        afterLabel: 'Sekarang: 8 jeruk (diambil 4)',
+        beforeVisual: () => renderItems('orange', 12),
+        afterVisual: () => renderItems('orange', 8),
+        equation: '12 [ ? ] 4 = 8',
+        answer: '−',
+        userChoice: null
+      }
+    ];
+
+    // =========================================================================
+    // 6. DATA EVALUASI PEMBELAJARAN (10 SOAL MENGUKUR 5 TUJUAN PEMBELAJARAN)
+    // =========================================================================
+    const QUIZ_QUESTIONS = [
+      {
+        q: "1. Menggabungkan dua kelompok benda sehingga jumlahnya bertambah disebut ...",
+        tp: "TP 1 (Konsep Penjumlahan)",
+        options: ["A. Penjumlahan", "B. Pengurangan", "C. Perbandingan"],
+        correct: 0
+      },
+      {
+        q: "2. Mengambil sebagian benda dari sekelompok benda untuk mencari sisanya disebut ...",
+        tp: "TP 2 (Konsep Pengurangan)",
+        options: ["A. Penggabungan", "B. Pengurangan", "C. Penjumlahan"],
+        correct: 1
+      },
+      {
+        q: "3. Ada 5 apel merah dan 4 apel hijau. Berapa jumlah semua apel?",
+        tp: "TP 3 (Benda Konkret & Gambar)",
+        visual: () => `<div class="flex flex-wrap items-center justify-center gap-2 my-2">${renderItems('apple_red', 5)} <span class="font-display font-bold text-xl">+</span> ${renderItems('apple_green', 4)}</div>`,
+        options: ["A. 8 apel", "B. 9 apel", "C. 10 apel"],
+        correct: 1
+      },
+      {
+        q: "4. Perhatikan gambar permen di bawah ini. Ada 11 permen, lalu 4 permen dimakan. Berapa sisa permen?",
+        tp: "TP 3 (Benda Konkret & Gambar)",
+        visual: () => `<div class="flex flex-wrap items-center justify-center gap-1 my-2">${renderItems('candy', 11, 4)}</div>`,
+        options: ["A. 6 permen", "B. 7 permen", "C. 8 permen"],
+        correct: 1
+      },
+      {
+        q: "5. Kalimat matematika yang tepat untuk 'tujuh ditambah enam sama dengan tiga belas' adalah ...",
+        tp: "TP 4 (Simbol +, −, dan =)",
+        options: ["A. 7 − 6 = 13", "B. 7 + 6 = 13", "C. 13 + 6 = 7"],
+        correct: 1
+      },
+      {
+        q: "6. Simbol yang tepat untuk melengkapi kalimat matematika  14 ... 5 = 9  adalah ...",
+        tp: "TP 4 (Simbol +, −, dan =)",
+        options: ["A. +", "B. =", "C. −"],
+        correct: 2
+      },
+      {
+        q: "7. Hasil dari  8 + 7 = ...  adalah ...",
+        tp: "TP 1 & TP 4 (Operasi Penjumlahan)",
+        options: ["A. 14", "B. 15", "C. 16"],
+        correct: 1
+      },
+      {
+        q: "8. Hasil dari  16 − 6 = ...  adalah ...",
+        tp: "TP 2 & TP 4 (Operasi Pengurangan)",
+        options: ["A. 10", "B. 11", "C. 12"],
+        correct: 0
+      },
+      {
+        q: "9. Ibu membeli 9 jeruk. Ayah membawa lagi 8 jeruk. Berapa jumlah semua jeruk sekarang?",
+        tp: "TP 5 (Soal Cerita Penjumlahan)",
+        options: ["A. 16 jeruk", "B. 17 jeruk", "C. 18 jeruk"],
+        correct: 1
+      },
+      {
+        q: "10. Di kotak ada 15 pensil warna. Dipinjam teman sebanyak 6 pensil. Berapa sisa pensil warna di kotak?",
+        tp: "TP 5 (Soal Cerita Pengurangan)",
+        options: ["A. 8 pensil", "B. 9 pensil", "C. 10 pensil"],
+        correct: 1
+      }
+    ];
+
+    let quizAnswers = new Array(QUIZ_QUESTIONS.length).fill(null);
+    let quizSubmitted = false;
+    let showTeacherKey = false;
+
+    // State Refleksi (Halaman 12)
+    let reflectionState = {
+      mood: null,
+      checks: [false, false, false, false]
+    };
+
+    // =========================================================================
+    // 7. FUNGSI RENDER SETIAP HALAMAN (1 SAMPAI 12)
+    // =========================================================================
+    function renderCurrentPage() {
+      const container = document.getElementById('page-content');
+      container.classList.remove('page-fade-in');
+      void container.offsetWidth; // trigger reflow animasi
+      container.classList.add('page-fade-in');
+
+      switch (currentPage) {
+        case 1: container.innerHTML = renderPage1(); break;
+        case 2: container.innerHTML = renderPage2(); break;
+        case 3: container.innerHTML = renderPage3(); break;
+        case 4: container.innerHTML = renderPage4(); break;
+        case 5: container.innerHTML = renderPage5(); break;
+        case 6: container.innerHTML = renderPage6(); break;
+        case 7: container.innerHTML = renderPage7(); break;
+        case 8: container.innerHTML = renderPage8(); break;
+        case 9: container.innerHTML = renderPage9(); break;
+        case 10: container.innerHTML = renderPage10(); break;
+        case 11: container.innerHTML = renderPage11(); break;
+        case 12: container.innerHTML = renderPage12(); break;
+      }
+
+      updateNavigationUI();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // -------------------------------------------------------------------------
+    // HALAMAN 1: COVER BUKU DIGITAL
+    // -------------------------------------------------------------------------
+    function renderPage1() {
+      return `
+        <div class="flex flex-col items-center text-center py-4 sm:py-6">
+          <!-- Lencana Fase & Kelas -->
+          <div class="inline-flex flex-wrap items-center justify-center gap-2 px-4 py-1.5 rounded-full bg-skysoft border-2 border-sky-300 text-sky-900 font-bold text-xs sm:text-sm mb-5">
+            <span>📘 BAHAN AJAR DIGITAL INTERAKTIF</span>
+            <span>•</span>
+            <span>FASE A — KELAS I SD</span>
+          </div>
+
+          <!-- Judul Utama -->
+          <h1 class="text-3xl sm:text-5xl font-display font-bold text-slate-800 leading-tight max-w-2xl">
+            MATEMATIKA SERU
+          </h1>
+          <p class="mt-2 text-xl sm:text-2xl font-display font-semibold text-sky-600 max-w-xl">
+            Belajar Penjumlahan dan Pengurangan sampai 20
+          </p>
+
+          <!-- Ilustrasi SVG Sampul Ceria (Benda Konkret, Simbol + - =, Anak Belajar) -->
+          <div class="w-full max-w-lg my-6 p-5 rounded-3xl bg-gradient-to-br from-skysoft via-lemonsoft to-mintsoft border-2 border-amber-200 shadow-inner">
+            <svg viewBox="0 0 420 230" class="w-full h-auto">
+              <!-- Latar Papan Tulis Ramah Anak -->
+              <rect x="45" y="16" width="330" height="145" rx="20" fill="#FFFFFF" stroke="#38BDF8" stroke-width="4"/>
+              
+              <!-- Simbol Matematika Besar Ceria -->
+              <g transform="translate(75, 42)">
+                <rect x="0" y="0" width="54" height="54" rx="14" fill="#DCFCE7" stroke="#22C55E" stroke-width="3"/>
+                <text x="27" y="39" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="36" font-weight="700" fill="#15803D">+</text>
+              </g>
+              <g transform="translate(145, 42)">
+                <rect x="0" y="0" width="54" height="54" rx="14" fill="#FFEDD5" stroke="#FB923C" stroke-width="3"/>
+                <text x="27" y="39" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="36" font-weight="700" fill="#C2410C">−</text>
+              </g>
+              <g transform="translate(215, 42)">
+                <rect x="0" y="0" width="54" height="54" rx="14" fill="#FEF9C3" stroke="#EAB308" stroke-width="3"/>
+                <text x="27" y="39" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="36" font-weight="700" fill="#A16207">=</text>
+              </g>
+              <g transform="translate(285, 42)">
+                <rect x="0" y="0" width="62" height="54" rx="14" fill="#E0F2FE" stroke="#0284C7" stroke-width="3"/>
+                <text x="31" y="38" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="28" font-weight="700" fill="#0369A1">1–20</text>
+              </g>
+
+              <!-- Ilustrasi Persamaan Apel Konkret di Papan (2 Apel + 1 Apel = 3 Apel) -->
+              <g transform="translate(82, 112)">
+                <circle cx="16" cy="18" r="11" fill="#EF4444"/>
+                <path d="M16 7 Q19 3 22 5" stroke="#15803D" stroke-width="2.5" fill="none"/>
+                <circle cx="42" cy="18" r="11" fill="#EF4444"/>
+                <path d="M42 7 Q45 3 48 5" stroke="#15803D" stroke-width="2.5" fill="none"/>
+                <text x="68" y="25" font-family="Fredoka, sans-serif" font-size="24" font-weight="700" fill="#16A34A">+</text>
+                <circle cx="98" cy="18" r="11" fill="#22C55E"/>
+                <text x="124" y="25" font-family="Fredoka, sans-serif" font-size="24" font-weight="700" fill="#0284C7">=</text>
+                <circle cx="154" cy="18" r="11" fill="#EF4444"/>
+                <circle cx="180" cy="18" r="11" fill="#EF4444"/>
+                <circle cx="206" cy="18" r="11" fill="#22C55E"/>
+                <text x="234" y="25" font-family="Fredoka, sans-serif" font-size="22" font-weight="700" fill="#1E293B">(3)</text>
+              </g>
+
+              <!-- Dua Karakter Murid SD Ceria di Bagian Bawah -->
+              <!-- Murid Kiri -->
+              <g transform="translate(115, 162)">
+                <circle cx="35" cy="24" r="18" fill="#FDE68A"/>
+                <path d="M17 22 C17 8, 53 8, 53 22 C48 15, 22 15, 17 22 Z" fill="#1E293B"/>
+                <circle cx="29" cy="24" r="2.2" fill="#1E293B"/>
+                <circle cx="41" cy="24" r="2.2" fill="#1E293B"/>
+                <path d="M30 30 Q35 35 40 30" stroke="#1E293B" stroke-width="2" fill="none" stroke-linecap="round"/>
+                <path d="M14 64 C14 45, 56 45, 56 64 Z" fill="#38BDF8"/>
+              </g>
+              <!-- Murid Kanan -->
+              <g transform="translate(235, 162)">
+                <circle cx="35" cy="24" r="18" fill="#FED7AA"/>
+                <path d="M16 24 C16 7, 54 7, 54 24 L54 34 L48 34 L48 22 L22 22 L22 34 L16 34 Z" fill="#78350F"/>
+                <circle cx="29" cy="24" r="2.2" fill="#1E293B"/>
+                <circle cx="41" cy="24" r="2.2" fill="#1E293B"/>
+                <path d="M30 30 Q35 35 40 30" stroke="#1E293B" stroke-width="2" fill="none" stroke-linecap="round"/>
+                <path d="M14 64 C14 45, 56 45, 56 64 Z" fill="#34D399"/>
+              </g>
+            </svg>
+          </div>
+
+          <!-- Kartu Info Elemen -->
+          <div class="grid grid-cols-3 gap-2 sm:gap-4 w-full max-w-lg mb-5 text-xs sm:text-sm">
+            <div class="p-3 rounded-2xl bg-lemonsoft border border-amber-200">
+              <div class="text-slate-500 font-semibold">Mata Pelajaran</div>
+              <div class="font-display font-bold text-slate-800 text-base">Matematika</div>
+            </div>
+            <div class="p-3 rounded-2xl bg-mintsoft border border-emerald-200">
+              <div class="text-slate-500 font-semibold">Kelas / Fase</div>
+              <div class="font-display font-bold text-slate-800 text-base">I SD / Fase A</div>
+            </div>
+            <div class="p-3 rounded-2xl bg-peachysoft border border-orange-200">
+              <div class="text-slate-500 font-semibold">Elemen</div>
+              <div class="font-display font-bold text-slate-800 text-base">Bilangan</div>
+            </div>
+          </div>
+
+          <!-- Kartu Identitas Penyusun di Cover -->
+          <div class="w-full max-w-lg mb-7 px-4 py-3 rounded-2xl bg-white/90 border-2 border-sky-200 shadow-sm flex items-center justify-center gap-2.5">
+            <span class="text-xl">👩‍🏫</span>
+            <span class="text-sm sm:text-base font-semibold text-slate-600">Penyusun:</span>
+            <span class="font-display font-bold text-base sm:text-lg text-sky-900">Srianti (24129293)</span>
+          </div>
+
+          <!-- Tombol Aksi Utama Sampul -->
+          <div class="flex flex-wrap items-center justify-center gap-4">
+            <button onclick="goToPage(2)" class="btn-playful px-8 py-4 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white font-display font-bold text-lg sm:text-xl flex items-center gap-2.5">
+              <span>MULAI BELAJAR</span>
+              <span class="text-2xl">🚀</span>
+            </button>
+            <button onclick="toggleTocModal(true)" class="btn-playful px-6 py-4 rounded-2xl bg-amber-300 hover:bg-amber-400 text-amber-950 font-display font-bold text-base sm:text-lg flex items-center gap-2">
+              <span>📑</span>
+              <span>DAFTAR ISI</span>
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    // -------------------------------------------------------------------------
+    // HALAMAN 2: IDENTITAS, KATA PENGANTAR & PETUNJUK PENGGUNAAN
+    // -------------------------------------------------------------------------
+    function renderPage2() {
+      const steps = [
+        { icon: "👀", name: "Mengamati", desc: "Lihat gambar benda konkret dan hitung jumlahnya dengan teliti.", bg: "bg-skysoft border-sky-200" },
+        { icon: "💡", name: "Memahami", desc: "Pelajari arti tanda tambah (+), kurang (−), dan sama dengan (=).", bg: "bg-lemonsoft border-amber-200" },
+        { icon: "🖐️", name: "Mencoba", desc: "Gunakan simulasi benda dan garis bilangan interaktif secara langsung.", bg: "bg-mintsoft border-emerald-200" },
+        { icon: "✏️", name: "Berlatih", desc: "Kerjakan latihan seru untuk melatih kemampuan berhitungmu.", bg: "bg-peachysoft border-orange-200" },
+        { icon: "🏡", name: "Menerapkan", desc: "Selesaikan soal cerita yang dekat dengan kehidupan sehari-hari.", bg: "bg-skysoft border-sky-200" },
+        { icon: "🌟", name: "Merefleksikan", desc: "Ceritakan perasaanmu dan cek pemahamanmu setelah belajar.", bg: "bg-mintsoft border-emerald-200" }
+      ];
+
+      return `
+        <div>
+          <div class="inline-block px-3.5 py-1 rounded-full bg-skysoft text-sky-900 font-bold text-xs mb-2">BAGIAN 1 • PEMBUKA</div>
+          <h2 class="text-2xl sm:text-3xl font-display font-bold text-slate-800 mb-5">Identitas & Petunjuk Belajar</h2>
+
+          <!-- Kartu Identitas Bahan Ajar -->
+          <div class="p-5 rounded-3xl bg-skysoft/70 border-2 border-sky-200 mb-5">
+            <h3 class="font-display font-bold text-lg text-sky-950 mb-3 flex items-center gap-2">
+              <span>📋</span> Identitas Bahan Ajar
+            </h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm sm:text-base">
+              <div class="bg-white/90 p-3 rounded-xl"><strong>Judul:</strong> Matematika Seru: Belajar Penjumlahan dan Pengurangan sampai 20</div>
+              <div class="bg-white/90 p-3 rounded-xl"><strong>Penyusun:</strong> Srianti (24129293)</div>
+              <div class="bg-white/90 p-3 rounded-xl"><strong>Mata Pelajaran:</strong> Matematika (Elemen Bilangan)</div>
+              <div class="bg-white/90 p-3 rounded-xl"><strong>Sasaran:</strong> Murid Kelas I SD / Fase A (Usia 6–7 Tahun)</div>
+              <div class="bg-white/90 p-3 rounded-xl sm:col-span-2"><strong>Materi Pokok:</strong> Bilangan Cacah, Penjumlahan, dan Pengurangan sampai 20</div>
+            </div>
+          </div>
+
+          <!-- Kata Pengantar -->
+          <div class="p-5 rounded-3xl bg-lemonsoft/80 border-2 border-amber-200 mb-6">
+            <h3 class="font-display font-bold text-lg text-amber-950 mb-2 flex items-center gap-2">
+              <span>💛</span> Halo, Anak-Anak Hebat Kelas I!
+            </h3>
+            <p class="text-base text-slate-700 leading-relaxed">
+              Selamat datang di buku belajar digital <strong>Matematika Seru</strong>! Di buku ini, kamu akan belajar mengenal bilangan 1 sampai 20, menggabungkan benda untuk berhitung penjumlahan, serta mengambil sebagian benda untuk berhitung pengurangan. Belajar berhitung menjadi sangat mudah karena ditemani gambar benda-benda di sekitar kita.
+            </p>
+            <p class="text-sm text-amber-900 font-semibold mt-2">
+              Catatan untuk Guru & Orang Tua: Dampingi anak membaca kalimat sederhana dan ajak anak menggunakan benda nyata di rumah atau kelas saat mencoba simulasi.
+            </p>
+          </div>
+
+          <!-- Petunjuk Penggunaan (6 Alur Pembelajaran) -->
+          <h3 class="font-display font-bold text-xl text-slate-800 mb-3">🧭 Alur Kegiatan Belajar Kita</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+            ${steps.map((s, idx) => `
+              <div class="p-4 rounded-2xl border-2 ${s.bg} flex flex-col justify-between">
+                <div class="flex items-center gap-2 mb-1.5">
+                  <span class="text-2xl">${s.icon}</span>
+                  <span class="font-display font-bold text-base text-slate-800">${idx + 1}. ${s.name}</span>
+                </div>
+                <p class="text-sm text-slate-700 leading-snug">${s.desc}</p>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    // -------------------------------------------------------------------------
+    // HALAMAN 3: TUJUAN PEMBELAJARAN
+    // -------------------------------------------------------------------------
+    function renderPage3() {
+      const goals = [
+        { num: 1, title: "Memahami Arti Penjumlahan", desc: "Kamu dapat memahami penjumlahan sebagai kegiatan menggabungkan dua kelompok benda.", color: "bg-mintsoft border-emerald-300", badge: "bg-emerald-500" },
+        { num: 2, title: "Memahami Arti Pengurangan", desc: "Kamu dapat memahami pengurangan sebagai kegiatan mengambil sebagian benda atau menentukan sisa benda.", color: "bg-peachysoft border-orange-300", badge: "bg-orange-500" },
+        { num: 3, title: "Menggunakan Benda Konkret & Gambar", desc: "Kamu dapat menggunakan benda di sekitar dan gambar untuk menunjukkan proses penjumlahan dan pengurangan.", color: "bg-skysoft border-sky-300", badge: "bg-sky-500" },
+        { num: 4, title: "Menggunakan Simbol +, −, dan =", desc: "Kamu dapat menulis dan membaca simbol tambah (+), kurang (−), dan sama dengan (=) dalam kalimat matematika.", color: "bg-lemonsoft border-amber-300", badge: "bg-amber-500" },
+        { num: 5, title: "Menyelesaikan Soal Cerita Sederhana", desc: "Kamu dapat menyelesaikan soal cerita penjumlahan dan pengurangan sampai 20 serta menjelaskan caranya dengan bahasa sederhana.", color: "bg-mintsoft border-emerald-300", badge: "bg-teal-500" }
+      ];
+
+      return `
+        <div>
+          <div class="inline-block px-3.5 py-1 rounded-full bg-skysoft text-sky-900 font-bold text-xs mb-2">BAGIAN 1 • PEMBUKA</div>
+          <h2 class="text-2xl sm:text-3xl font-display font-bold text-slate-800 mb-2">🎯 Tujuan Pembelajaran</h2>
+          <p class="text-base text-slate-600 mb-6">Setelah mempelajari buku digital ini, kamu diharapkan mampu mencapai 5 hal hebat berikut:</p>
+
+          <div class="space-y-3.5">
+            ${goals.map(g => `
+              <div class="p-4 sm:p-5 rounded-3xl border-2 ${g.color} flex items-start gap-4 shadow-sm">
+                <div class="w-11 h-11 rounded-2xl ${g.badge} text-white font-display font-bold text-xl flex items-center justify-center shrink-0 shadow">
+                  ${g.num}
+                </div>
+                <div>
+                  <h3 class="font-display font-bold text-lg text-slate-800">${g.title}</h3>
+                  <p class="text-sm sm:text-base text-slate-700 mt-0.5 leading-relaxed">${g.desc}</p>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+
+          <div class="mt-6 p-4 rounded-2xl bg-slate-100 border border-slate-200 flex items-center gap-3">
+            <span class="text-3xl">✨</span>
+            <p class="text-sm sm:text-base font-semibold text-slate-700">
+              Ayo kita mulai dari mengenal bilangan 1 sampai 20 di halaman berikutnya!
+            </p>
+          </div>
+        </div>
+      `;
+    }
+
+    // -------------------------------------------------------------------------
+    // HALAMAN 4: MENGENAL BILANGAN 1 SAMPAI 20 (MENGAMATI & MENCOBA)
+    // -------------------------------------------------------------------------
+    function renderPage4() {
+      // Render kartu bilangan 1-20 dengan titik ten-frame yang akurat jumlahnya
+      const cardsHtml = NUMBERS_1_20.map(item => {
+        let dots = '';
+        for (let i = 0; i < item.n; i++) {
+          const dotColor = i < 10 ? 'bg-sky-500' : 'bg-orange-500';
+          dots += `<span class="w-2.5 h-2.5 rounded-full ${dotColor} inline-block"></span>`;
+        }
+        return `
+          <div class="p-2.5 rounded-2xl bg-white border-2 border-slate-200 hover:border-sky-400 transition text-center shadow-sm flex flex-col justify-between">
+            <div class="font-display font-bold text-2xl sm:text-3xl text-slate-800">${item.n}</div>
+            <div class="my-1.5 flex flex-wrap justify-center gap-1 min-h-[26px] items-center px-1">${dots}</div>
+            <div class="text-xs font-bold text-slate-600 capitalize">${item.word}</div>
+          </div>
+        `;
+      }).join('');
+
+      // Render aktivitas interaktif "Hitung Benda di Sekitar Kita"
+      const tasksHtml = COUNTING_TASKS.map((task, idx) => {
+        let itemsHtml = '';
+        for (let i = 0; i < task.count; i++) {
+          const isClicked = task.clicked.includes(i);
+          const orderNum = task.clicked.indexOf(i) + 1;
+          itemsHtml += `
+            <button onclick="clickCountItem(${idx}, ${i})" class="relative p-1 rounded-xl transition transform hover:scale-110 ${isClicked ? 'bg-amber-200 ring-2 ring-amber-500' : 'bg-white/80 hover:bg-white'}" title="Klik untuk menghitung">
+              ${OBJECT_SVGS[task.type]}
+              ${isClicked ? `<span class="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-amber-600 text-white text-xs font-display font-bold flex items-center justify-center shadow">${orderNum}</span>` : ''}
+            </button>
+          `;
+        }
+
+        const optionsHtml = task.options.map(opt => {
+          const isCorrectSolved = task.solved && opt === task.count;
+          return `
+            <button onclick="checkCountAnswer(${idx}, ${opt})" class="btn-playful px-4 py-2 rounded-xl font-display font-bold text-base border-2 ${isCorrectSolved ? 'bg-emerald-500 text-white border-emerald-600' : 'bg-white text-slate-800 border-slate-300 hover:bg-skysoft'}">
+              ${opt}
+            </button>
+          `;
+        }).join('');
+
+        return `
+          <div class="p-4 rounded-3xl bg-lemonsoft/70 border-2 ${task.solved ? 'border-emerald-400 bg-mintsoft/50' : 'border-amber-200'}">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <span class="font-display font-bold text-base text-slate-800">${idx + 1}. ${task.label}</span>
+              <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-white text-slate-700 border">
+                Terhitung: <strong class="text-amber-700">${task.clicked.length}</strong> benda
+              </span>
+            </div>
+            <p class="text-xs text-slate-600 mb-2">Klik setiap gambar benda untuk menghitungnya, lalu pilih angka yang tepat:</p>
+            <div class="flex flex-wrap gap-1.5 p-3 rounded-2xl bg-white/80 border border-amber-100 mb-3">
+              ${itemsHtml}
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="text-sm font-bold text-slate-700">Jumlahnya:</span>
+                ${optionsHtml}
+              </div>
+              <button onclick="resetCountTask(${idx})" class="text-xs font-bold text-slate-500 hover:text-slate-800 underline">Ulang Hitung</button>
+            </div>
+            ${task.solved ? `<div class="mt-2 text-sm font-bold text-emerald-700">✅ Benar sekali! Ada ${task.count} benda.</div>` : ''}
+          </div>
+        `;
+      }).join('');
+
+      return `
+        <div>
+          <div class="inline-block px-3.5 py-1 rounded-full bg-lemonsoft text-amber-900 font-bold text-xs mb-2">BAGIAN 2 • MENGAMATI & MENCOBA</div>
+          <h2 class="text-2xl sm:text-3xl font-display font-bold text-slate-800 mb-2">🔢 Mengenal Bilangan 1 sampai 20</h2>
+          <p class="text-sm sm:text-base text-slate-600 mb-4">
+            Perhatikan lambang bilangan dan banyak titik di bawahnya. Titik <span class="text-sky-600 font-bold">biru</span> menunjukkan puluhan (10), dan titik <span class="text-orange-600 font-bold">oranye</span> menunjukkan satuannya.
+          </p>
+
+          <!-- Grid Bilangan 1-20 -->
+          <div class="grid grid-cols-4 sm:grid-cols-5 gap-2 sm:gap-2.5 mb-7">
+            ${cardsHtml}
+          </div>
+
+          <!-- Aktivitas Interaktif Menghitung Benda -->
+          <div class="p-5 rounded-3xl bg-skysoft/60 border-2 border-sky-200">
+            <h3 class="font-display font-bold text-xl text-sky-950 mb-1">👆 Ayo Mencoba: Hitung Benda di Sekitar Kita!</h3>
+            <p class="text-sm text-slate-700 mb-4">Sentuh atau klik satu per satu gambar bendanya agar muncul nomor urut 1, 2, 3... lalu pilih angka yang sesuai!</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+              ${tasksHtml}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function clickCountItem(taskIdx, itemIdx) {
+      const task = COUNTING_TASKS[taskIdx];
+      const existingPos = task.clicked.indexOf(itemIdx);
+      if (existingPos === -1) {
+        task.clicked.push(itemIdx);
+      } else {
+        task.clicked.splice(existingPos, 1);
+      }
+      renderCurrentPage();
+    }
+
+    function resetCountTask(taskIdx) {
+      COUNTING_TASKS[taskIdx].clicked = [];
+      COUNTING_TASKS[taskIdx].solved = false;
+      renderCurrentPage();
+    }
+
+    function checkCountAnswer(taskIdx, choice) {
+      const task = COUNTING_TASKS[taskIdx];
+      if (choice === task.count) {
+        task.solved = true;
+        renderCurrentPage();
+        showFeedbackModal("🌟", "Tepat Sekali!", `Hebat! Jumlah ${task.label.toLowerCase()} memang ada ${task.count}.`);
+      } else {
+        showFeedbackModal("🤔", "Ayo Hitung Lagi!", `Belum tepat. Coba klik setiap gambar benda satu per satu dari 1 sampai selesai ya!`);
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // HALAMAN 5: MEMAHAMI PENJUMLAHAN (MENGAMATI & MEMAHAMI)
+    // -------------------------------------------------------------------------
+    function renderPage5() {
+      const examples = [
+        {
+          title: "Contoh 1: Menggabungkan Apel",
+          a: 4, b: 3, sum: 7,
+          typeA: "apple_red", typeB: "apple_green",
+          step1: "Kelompok pertama ada 4 apel merah.",
+          step2: "Kelompok kedua ada 3 apel hijau.",
+          step3: "Semua apel digabung menjadi 7 apel."
+        },
+        {
+          title: "Contoh 2: Menggabungkan Pensil",
+          a: 6, b: 5, sum: 11,
+          typeA: "pencil", typeB: "pencil",
+          step1: "Di meja ada 6 pensil warna.",
+          step2: "Ditambah lagi 5 pensil warna.",
+          step3: "Jumlah seluruh pensil menjadi 11 pensil."
+        },
+        {
+          title: "Contoh 3: Menggabungkan Jeruk",
+          a: 8, b: 4, sum: 12,
+          typeA: "orange", typeB: "orange",
+          step1: "Di piring pertama ada 8 jeruk.",
+          step2: "Di piring kedua ada 4 jeruk.",
+          step3: "Jika digabung, seluruhnya ada 12 jeruk."
+        }
+      ];
+
+      return `
+        <div>
+          <div class="inline-block px-3.5 py-1 rounded-full bg-mintsoft text-emerald-900 font-bold text-xs mb-2">BAGIAN 3 • MENGAMATI & MEMAHAMI</div>
+          <h2 class="text-2xl sm:text-3xl font-display font-bold text-slate-800 mb-3">➕ Memahami Penjumlahan</h2>
+
+          <!-- Konsep Utama & Pengenalan Simbol -->
+          <div class="p-5 rounded-3xl bg-mintsoft/80 border-2 border-emerald-300 mb-6">
+            <p class="text-base sm:text-lg text-slate-800 font-semibold leading-relaxed mb-4">
+              <strong>Penjumlahan</strong> artinya <strong>menggabungkan</strong> dua kelompok benda menjadi satu kelompok besar sehingga jumlahnya bertambah banyak.
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="p-3.5 rounded-2xl bg-white border-2 border-emerald-200 flex items-center gap-3.5">
+                <div class="w-12 h-12 rounded-2xl bg-emerald-500 text-white font-display font-bold text-3xl flex items-center justify-center shrink-0">+</div>
+                <div>
+                  <div class="font-display font-bold text-base text-slate-800">Tanda Tambah (+)</div>
+                  <div class="text-xs sm:text-sm text-slate-600">Artinya ditambah atau digabung bersama.</div>
+                </div>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-white border-2 border-sky-200 flex items-center gap-3.5">
+                <div class="w-12 h-12 rounded-2xl bg-sky-500 text-white font-display font-bold text-3xl flex items-center justify-center shrink-0">=</div>
+                <div>
+                  <div class="font-display font-bold text-base text-slate-800">Tanda Sama Dengan (=)</div>
+                  <div class="text-xs sm:text-sm text-slate-600">Artinya hasil jumlah seluruh benda.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Kartu Identitas Penyusun di Halaman Penutup -->
+          <div class="mt-5 p-4 rounded-2xl bg-lemonsoft/70 border-2 border-amber-200 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+            <div class="flex items-center gap-2">
+              <span class="text-lg">👩‍🏫</span>
+              <span class="text-slate-700 font-semibold">Disusun oleh: <strong class="font-display text-slate-900 text-base">Srianti (24129293)</strong></span>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-white text-amber-900 font-bold border border-amber-200">Matematika Kelas I SD • Fase A</span>
+          </div>
+        </div>
+      `;
+    }
+
+    // -------------------------------------------------------------------------
+    // HALAMAN 6: SIMULASI PENJUMLAHAN INTERAKTIF & GARIS BILANGAN (MENCOBA)
+    // -------------------------------------------------------------------------
+    function renderPage6() {
+      const total = simAddState.a + simAddState.b;
+
+      // Render Garis Bilangan 0 - 20 untuk Penjumlahan
+      let numberLineNodes = '';
+      for (let i = 0; i <= 20; i++) {
+        const isStart = i === lineAddState.start;
+        const isCurrent = i === lineAddState.currentPos;
+        const isPath = i > lineAddState.start && i <= lineAddState.currentPos;
+        let nodeStyle = 'bg-white border-slate-300 text-slate-700';
+        if (isCurrent) nodeStyle = 'bg-emerald-500 border-emerald-700 text-white scale-110 shadow-md';
+        else if (isStart) nodeStyle = 'bg-sky-500 border-sky-700 text-white';
+        else if (isPath) nodeStyle = 'bg-emerald-100 border-emerald-400 text-emerald-900';
+
+        numberLineNodes += `
+          <div class="flex flex-col items-center">
+            <div class="h-5 flex items-center justify-center text-xs font-bold text-emerald-600">
+              ${isCurrent ? '🐸' : (isPath ? '↷' : '')}
+            </div>
+            <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-full border-2 flex items-center justify-center font-display font-bold text-xs sm:text-sm transition-all ${nodeStyle}">
+              ${i}
+            </div>
+          </div>
+        `;
+      }
+
+      return `
+        <div>
+          <div class="inline-block px-3.5 py-1 rounded-full bg-mintsoft text-emerald-900 font-bold text-xs mb-2">BAGIAN 3 • MENCOBA</div>
+          <h2 class="text-2xl sm:text-3xl font-display font-bold text-slate-800 mb-4">🧪 Ayo Mencoba Penjumlahan!</h2>
+
+          <!-- 1. SIMULASI MENGGABUNGKAN BENDA KONKRET -->
+          <div class="p-5 rounded-3xl bg-mintsoft/60 border-2 border-emerald-300 mb-6">
+            <h3 class="font-display font-bold text-xl text-emerald-950 mb-1">1. Simulasi Gabungkan Benda</h3>
+            <p class="text-sm text-slate-700 mb-4">Atur banyak benda di Kelompok 1 dan Kelompok 2, lalu tekan tombol <strong>GABUNGKAN BENDA!</strong></p>
+
+            <!-- Pilih Ikon Benda -->
+            <div class="flex flex-wrap items-center gap-2 mb-4">
+              <span class="text-sm font-bold text-slate-700">Pilih Benda:</span>
+              ${[
+                { id: 'apple_red', label: '🍎 Apel' },
+                { id: 'orange', label: '🍊 Jeruk' },
+                { id: 'star', label: '⭐ Bintang' },
+                { id: 'marble', label: '🟢 Kelereng' },
+                { id: 'balloon', label: '🎈 Balon' }
+              ].map(obj => `
+                <button onclick="setSimAddType('${obj.id}')" class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold border-2 transition ${simAddState.type === obj.id ? 'bg-emerald-500 text-white border-emerald-600' : 'bg-white text-slate-700 border-slate-200'}">
+                  ${obj.label}
+                </button>
+              `).join('')}
+            </div>
+
+            <!-- Kontrol Kelompok 1 & Kelompok 2 -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
+              <div class="p-3.5 rounded-2xl bg-white border-2 border-sky-200">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="font-bold text-sm text-sky-900">Kelompok 1</span>
+                  <div class="flex items-center gap-2">
+                    <button onclick="changeSimAdd('a', -1)" class="w-8 h-8 rounded-lg bg-slate-200 font-display font-bold text-lg">−</button>
+                    <span class="w-8 text-center font-display font-bold text-xl text-sky-700">${simAddState.a}</span>
+                    <button onclick="changeSimAdd('a', 1)" class="w-8 h-8 rounded-lg bg-sky-500 text-white font-display font-bold text-lg">+</button>
+                  </div>
+                </div>
+                <div class="min-h-[48px] p-2 rounded-xl bg-skysoft/50 flex flex-wrap gap-1 items-center">
+                  ${simAddState.a > 0 ? renderItems(simAddState.type, simAddState.a) : '<span class="text-xs text-slate-400">0 benda</span>'}
+                </div>
+              </div>
+
+              <div class="p-3.5 rounded-2xl bg-white border-2 border-amber-200">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="font-bold text-sm text-amber-900">Kelompok 2</span>
+                  <div class="flex items-center gap-2">
+                    <button onclick="changeSimAdd('b', -1)" class="w-8 h-8 rounded-lg bg-slate-200 font-display font-bold text-lg">−</button>
+                    <span class="w-8 text-center font-display font-bold text-xl text-amber-700">${simAddState.b}</span>
+                    <button onclick="changeSimAdd('b', 1)" class="w-8 h-8 rounded-lg bg-amber-500 text-white font-display font-bold text-lg">+</button>
+                  </div>
+                </div>
+                <div class="min-h-[48px] p-2 rounded-xl bg-lemonsoft/60 flex flex-wrap gap-1 items-center">
+                  ${simAddState.b > 0 ? renderItems(simAddState.type, simAddState.b) : '<span class="text-xs text-slate-400">0 benda</span>'}
+                </div>
+              </div>
+            </div>
+
+            <!-- Tombol Gabungkan -->
+            <div class="text-center mb-4">
+              <button onclick="triggerCombineSim()" class="btn-playful px-6 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-display font-bold text-base sm:text-lg">
+                ✨ GABUNGKAN BENDA! (${simAddState.a} + ${simAddState.b})
+              </button>
+            </div>
+
+            <!-- Area Hasil Gabungan -->
+            ${simAddState.combined ? `
+              <div class="p-4 rounded-2xl bg-white border-2 border-emerald-400 animate-pop text-center">
+                <div class="text-xs font-bold text-emerald-700 uppercase mb-1">Hasil Penggabungan Benda:</div>
+                <div class="flex flex-wrap justify-center gap-1 my-2">
+                  ${total > 0 ? renderItems(simAddState.type, total) : '<span class="text-sm text-slate-500">Tidak ada benda (0)</span>'}
+                </div>
+                <div class="inline-block mt-2 px-5 py-2 rounded-2xl bg-lemonsoft border-2 border-amber-300 font-display font-bold text-2xl text-slate-900">
+                  ${simAddState.a} + ${simAddState.b} = ${total}
+                </div>
+              </div>
+            ` : ''}
+          </div>
+
+          <!-- 2. GARIS BILANGAN INTERAKTIF PENJUMLAHAN (LOMPAT KE KANAN) -->
+          <div class="p-5 rounded-3xl bg-skysoft/70 border-2 border-sky-300">
+            <h3 class="font-display font-bold text-xl text-sky-950 mb-1">2. Garis Bilangan Penjumlahan (Lompat ke Kanan ➔)</h3>
+            <p class="text-sm text-slate-700 mb-3">Pada penjumlahan, kita melompat maju ke arah <strong>KANAN</strong>.</p>
+
+            <div class="flex flex-wrap items-center gap-4 mb-4 bg-white p-3.5 rounded-2xl border border-sky-200">
+              <div class="flex items-center gap-2">
+                <span class="text-sm font-bold text-slate-700">Mulai di angka:</span>
+                <button onclick="changeLineAdd('start', -1)" class="w-7 h-7 rounded bg-slate-200 font-bold">−</button>
+                <span class="w-7 text-center font-display font-bold text-lg text-sky-700">${lineAddState.start}</span>
+                <button onclick="changeLineAdd('start', 1)" class="w-7 h-7 rounded bg-sky-500 text-white font-bold">+</button>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="text-sm font-bold text-slate-700">Lompat ke kanan:</span>
+                <button onclick="changeLineAdd('jump', -1)" class="w-7 h-7 rounded bg-slate-200 font-bold">−</button>
+                <span class="w-7 text-center font-display font-bold text-lg text-emerald-700">${lineAddState.jump}</span>
+                <button onclick="changeLineAdd('jump', 1)" class="w-7 h-7 rounded bg-emerald-500 text-white font-bold">+</button>
+              </div>
+              <button onclick="animateLineAdd()" ${lineAddState.animating ? 'disabled' : ''} class="btn-playful px-4 py-2 rounded-xl bg-sky-600 text-white font-display font-bold text-sm ml-auto">
+                🐸 LOMPAT KE KANAN!
+              </button>
+            </div>
+
+            <!-- Baris Garis Bilangan 0-20 -->
+            <div class="overflow-x-auto pb-2">
+              <div class="min-w-[660px] flex items-center justify-between bg-white p-3 rounded-2xl border border-slate-200">
+                ${numberLineNodes}
+              </div>
+            </div>
+
+            <div class="mt-3 text-center font-display font-bold text-lg text-slate-800">
+              Kalimat Matematika: <span class="px-3 py-1 rounded-xl bg-white border border-sky-300 text-sky-900">${lineAddState.start} + ${lineAddState.jump} = ${lineAddState.currentPos}</span>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function setSimAddType(type) {
+      simAddState.type = type;
+      renderCurrentPage();
+    }
+
+    function changeSimAdd(which, delta) {
+      const nextVal = simAddState[which] + delta;
+      if (nextVal >= 0 && nextVal <= 10) {
+        simAddState[which] = nextVal;
+        simAddState.combined = false;
+        renderCurrentPage();
+      }
+    }
+
+    function triggerCombineSim() {
+      simAddState.combined = true;
+      renderCurrentPage();
+    }
+
+    function changeLineAdd(field, delta) {
+      if (lineAddState.animating) return;
+      if (field === 'start') {
+        const next = lineAddState.start + delta;
+        if (next >= 0 && next <= 15) {
+          lineAddState.start = next;
+          if (lineAddState.start + lineAddState.jump > 20) {
+            lineAddState.jump = 20 - lineAddState.start;
+          }
+          lineAddState.currentPos = lineAddState.start;
+        }
+      } else {
+        const next = lineAddState.jump + delta;
+        if (next >= 0 && lineAddState.start + next <= 20) {
+          lineAddState.jump = next;
+          lineAddState.currentPos = lineAddState.start;
+        }
+      }
+      renderCurrentPage();
+    }
+
+    function animateLineAdd() {
+      if (lineAddState.animating) return;
+      lineAddState.animating = true;
+      lineAddState.currentPos = lineAddState.start;
+      renderCurrentPage();
+
+      let step = 0;
+      const targetSteps = lineAddState.jump;
+      if (targetSteps === 0) {
+        lineAddState.animating = false;
+        renderCurrentPage();
+        return;
+      }
+
+      const interval = setInterval(() => {
+        step++;
+        lineAddState.currentPos = lineAddState.start + step;
+        if (step >= targetSteps) {
+          clearInterval(interval);
+          lineAddState.animating = false;
+        }
+        renderCurrentPage();
+      }, 380);
+    }
+
+    // -------------------------------------------------------------------------
+    // HALAMAN 7: MEMAHAMI PENGURANGAN (MENGAMATI & MEMAHAMI)
+    // -------------------------------------------------------------------------
+    function renderPage7() {
+      const examples = [
+        {
+          title: "Contoh 1: Balon yang Meletus",
+          total: 8, take: 3, rem: 5,
+          type: "balloon",
+          step1: "Mula-mula ada 8 balon biru.",
+          step2: "Sebanyak 3 balon meletus (bertanda silang ✕).",
+          step3: "Sisa balon yang masih utuh ada 5 balon."
+        },
+        {
+          title: "Contoh 2: Permen yang Dimakan",
+          total: 12, take: 4, rem: 8,
+          type: "candy",
+          step1: "Di toples mula-mula ada 12 permen.",
+          step2: "Dimakan sebanyak 4 permen (bertanda silang ✕).",
+          step3: "Sisa permen di toples sekarang ada 8 permen."
+        },
+        {
+          title: "Contoh 3: Buku yang Dirapikan ke Rak",
+          total: 15, take: 5, rem: 10,
+          type: "book",
+          step1: "Di atas meja mula-mula ada 15 buku.",
+          step2: "Sebanyak 5 buku dirapikan ke rak (bertanda silang ✕).",
+          step3: "Sisa buku di atas meja tinggal 10 buku."
+        }
+      ];
+
+      return `
+        <div>
+          <div class="inline-block px-3.5 py-1 rounded-full bg-peachysoft text-orange-900 font-bold text-xs mb-2">BAGIAN 4 • MENGAMATI & MEMAHAMI</div>
+          <h2 class="text-2xl sm:text-3xl font-display font-bold text-slate-800 mb-3">➖ Memahami Pengurangan</h2>
+
+          <!-- Konsep Utama & Simbol Pengurangan -->
+          <div class="p-5 rounded-3xl bg-peachysoft/80 border-2 border-orange-300 mb-6">
+            <p class="text-base sm:text-lg text-slate-800 font-semibold leading-relaxed mb-4">
+              <strong>Pengurangan</strong> artinya <strong>mengambil sebagian benda</strong> dari sekelompok benda sehingga sisanya menjadi lebih sedikit.
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="p-3.5 rounded-2xl bg-white border-2 border-orange-200 flex items-center gap-3.5">
+                <div class="w-12 h-12 rounded-2xl bg-orange-500 text-white font-display font-bold text-3xl flex items-center justify-center shrink-0">−</div>
+                <div>
+                  <div class="font-display font-bold text-base text-slate-800">Tanda Kurang (−)</div>
+                  <div class="text-xs sm:text-sm text-slate-600">Artinya dikurangi, diambil, atau berkurang.</div>
+                </div>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-white border-2 border-sky-200 flex items-center gap-3.5">
+                <div class="w-12 h-12 rounded-2xl bg-sky-500 text-white font-display font-bold text-3xl flex items-center justify-center shrink-0">=</div>
+                <div>
+                  <div class="font-display font-bold text-base text-slate-800">Tanda Sama Dengan (=)</div>
+                  <div class="text-xs sm:text-sm text-slate-600">Artinya banyak benda yang tersisa.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3 Contoh Pengurangan Bertahap -->
+          <div class="space-y-4">
+            ${examples.map(ex => `
+              <div class="p-4 sm:p-5 rounded-3xl bg-white border-2 border-slate-200 shadow-sm">
+                <h3 class="font-display font-bold text-lg text-orange-800 mb-3">${ex.title}</h3>
+                
+                <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200">
+                  <div class="flex flex-wrap items-center justify-center gap-1.5 mb-3">
+                    ${renderItems(ex.type, ex.total, ex.take)}
+                  </div>
+                  <div class="grid grid-cols-3 gap-2 text-center text-xs sm:text-sm">
+                    <div class="p-2 rounded-xl bg-white border border-slate-200">
+                      <div class="text-slate-500">Jumlah Awal</div>
+                      <div class="font-display font-bold text-lg text-slate-800">${ex.total}</div>
+                    </div>
+                    <div class="p-2 rounded-xl bg-red-50 border border-red-200">
+                      <div class="text-red-600">Diambil (✕)</div>
+                      <div class="font-display font-bold text-lg text-red-700">${ex.take}</div>
+                    </div>
+                    <div class="p-2 rounded-xl bg-emerald-50 border border-emerald-200">
+                      <div class="text-emerald-700">Sisanya</div>
+                      <div class="font-display font-bold text-lg text-emerald-800">${ex.rem}</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="mt-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-sm text-slate-700">
+                  <ul class="list-disc list-inside space-y-0.5">
+                    <li>${ex.step1}</li>
+                    <li>${ex.step2}</li>
+                    <li>${ex.step3}</li>
+                  </ul>
+                  <div class="px-4 py-2 rounded-2xl bg-peachysoft border-2 border-orange-300 font-display font-bold text-xl text-slate-900 text-center shrink-0">
+                    ${ex.total} − ${ex.take} = ${ex.rem}
+                  </div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    // -------------------------------------------------------------------------
+    // HALAMAN 8: SIMULASI PENGURANGAN INTERAKTIF & GARIS BILANGAN (MENCOBA)
+    // -------------------------------------------------------------------------
+    function renderPage8() {
+      const rem = simSubState.total - simSubState.take;
+
+      // Render Garis Bilangan 0 - 20 untuk Pengurangan
+      let numberLineNodes = '';
+      for (let i = 0; i <= 20; i++) {
+        const isStart = i === lineSubState.start;
+        const isCurrent = i === lineSubState.currentPos;
+        const isPath = i < lineSubState.start && i >= lineSubState.currentPos;
+        let nodeStyle = 'bg-white border-slate-300 text-slate-700';
+        if (isCurrent) nodeStyle = 'bg-orange-500 border-orange-700 text-white scale-110 shadow-md';
+        else if (isStart) nodeStyle = 'bg-sky-500 border-sky-700 text-white';
+        else if (isPath) nodeStyle = 'bg-orange-100 border-orange-400 text-orange-900';
+
+        numberLineNodes += `
+          <div class="flex flex-col items-center">
+            <div class="h-5 flex items-center justify-center text-xs font-bold text-orange-600">
+              ${isCurrent ? '🐰' : (isPath ? '↶' : '')}
+            </div>
+            <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-full border-2 flex items-center justify-center font-display font-bold text-xs sm:text-sm transition-all ${nodeStyle}">
+              ${i}
+            </div>
+          </div>
+        `;
+      }
+
+      return `
+        <div>
+          <div class="inline-block px-3.5 py-1 rounded-full bg-peachysoft text-orange-900 font-bold text-xs mb-2">BAGIAN 4 • MENCOBA</div>
+          <h2 class="text-2xl sm:text-3xl font-display font-bold text-slate-800 mb-4">🧪 Ayo Mencoba Pengurangan!</h2>
+
+          <!-- 1. SIMULASI MENGAMBIL BENDA KONKRET -->
+          <div class="p-5 rounded-3xl bg-peachysoft/60 border-2 border-orange-300 mb-6">
+            <h3 class="font-display font-bold text-xl text-orange-950 mb-1">1. Simulasi Ambil Sebagian Benda</h3>
+            <p class="text-sm text-slate-700 mb-4">Tentukan jumlah benda awal dan banyak benda yang diambil, lalu tekan <strong>AMBIL BENDA!</strong></p>
+
+            <!-- Pilih Ikon Benda -->
+            <div class="flex flex-wrap items-center gap-2 mb-4">
+              <span class="text-sm font-bold text-slate-700">Pilih Benda:</span>
+              ${[
+                { id: 'orange', label: '🍊 Jeruk' },
+                { id: 'candy', label: '🍬 Permen' },
+                { id: 'balloon', label: '🎈 Balon' },
+                { id: 'book', label: '📘 Buku' },
+                { id: 'apple_red', label: '🍎 Apel' }
+              ].map(obj => `
+                <button onclick="setSimSubType('${obj.id}')" class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold border-2 transition ${simSubState.type === obj.id ? 'bg-orange-500 text-white border-orange-600' : 'bg-white text-slate-700 border-slate-200'}">
+                  ${obj.label}
+                </button>
+              `).join('')}
+            </div>
+
+            <!-- Kontrol Jumlah Awal & Jumlah Diambil -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
+              <div class="p-3.5 rounded-2xl bg-white border-2 border-sky-200 flex items-center justify-between">
+                <span class="font-bold text-sm text-sky-900">Jumlah Benda Awal</span>
+                <div class="flex items-center gap-2">
+                  <button onclick="changeSimSub('total', -1)" class="w-8 h-8 rounded-lg bg-slate-200 font-display font-bold text-lg">−</button>
+                  <span class="w-8 text-center font-display font-bold text-xl text-sky-700">${simSubState.total}</span>
+                  <button onclick="changeSimSub('total', 1)" class="w-8 h-8 rounded-lg bg-sky-500 text-white font-display font-bold text-lg">+</button>
+                </div>
+              </div>
+
+              <div class="p-3.5 rounded-2xl bg-white border-2 border-red-200 flex items-center justify-between">
+                <span class="font-bold text-sm text-red-900">Benda yang Diambil</span>
+                <div class="flex items-center gap-2">
+                  <button onclick="changeSimSub('take', -1)" class="w-8 h-8 rounded-lg bg-slate-200 font-display font-bold text-lg">−</button>
+                  <span class="w-8 text-center font-display font-bold text-xl text-red-600">${simSubState.take}</span>
+                  <button onclick="changeSimSub('take', 1)" class="w-8 h-8 rounded-lg bg-red-500 text-white font-display font-bold text-lg">+</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Pratinjau Benda -->
+            <div class="p-3.5 rounded-2xl bg-white border border-orange-200 mb-4">
+              <div class="text-xs font-bold text-slate-500 mb-1.5">
+                ${simSubState.taken ? `Benda bertanda ✕ adalah ${simSubState.take} benda yang diambil:` : `Terdapat ${simSubState.total} benda mula-mula:`}
+              </div>
+              <div class="flex flex-wrap gap-1.5 min-h-[48px] items-center">
+                ${renderItems(simSubState.type, simSubState.total, simSubState.taken ? simSubState.take : 0)}
+              </div>
+            </div>
+
+            <!-- Tombol Ambil Benda -->
+            <div class="text-center mb-3">
+              <button onclick="triggerTakeSim()" class="btn-playful px-6 py-3 rounded-2xl bg-orange-500 hover:bg-orange-600 text-white font-display font-bold text-base sm:text-lg">
+                ✂️ AMBIL BENDA! (${simSubState.total} − ${simSubState.take})
+              </button>
+            </div>
+
+            ${simSubState.taken ? `
+              <div class="p-4 rounded-2xl bg-white border-2 border-orange-400 animate-pop text-center">
+                <div class="text-sm font-bold text-slate-700 mb-1">Sisa benda yang masih ada: <strong>${rem} benda</strong></div>
+                <div class="inline-block mt-1 px-5 py-2 rounded-2xl bg-peachysoft border-2 border-orange-300 font-display font-bold text-2xl text-slate-900">
+                  ${simSubState.total} − ${simSubState.take} = ${rem}
+                </div>
+              </div>
+            ` : ''}
+          </div>
+
+          <!-- 2. GARIS BILANGAN INTERAKTIF PENGURANGAN (LOMPAT KE KIRI) -->
+          <div class="p-5 rounded-3xl bg-lemonsoft/70 border-2 border-amber-300">
+            <h3 class="font-display font-bold text-xl text-amber-950 mb-1">2. Garis Bilangan Pengurangan (⬅ Lompat ke Kiri)</h3>
+            <p class="text-sm text-slate-700 mb-3">Pada pengurangan, kita melompat mundur ke arah <strong>KIRI</strong>.</p>
+
+            <div class="flex flex-wrap items-center gap-4 mb-4 bg-white p-3.5 rounded-2xl border border-amber-200">
+              <div class="flex items-center gap-2">
+                <span class="text-sm font-bold text-slate-700">Mulai di angka:</span>
+                <button onclick="changeLineSub('start', -1)" class="w-7 h-7 rounded bg-slate-200 font-bold">−</button>
+                <span class="w-7 text-center font-display font-bold text-lg text-sky-700">${lineSubState.start}</span>
+                <button onclick="changeLineSub('start', 1)" class="w-7 h-7 rounded bg-sky-500 text-white font-bold">+</button>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="text-sm font-bold text-slate-700">Lompat ke kiri:</span>
+                <button onclick="changeLineSub('jump', -1)" class="w-7 h-7 rounded bg-slate-200 font-bold">−</button>
+                <span class="w-7 text-center font-display font-bold text-lg text-orange-700">${lineSubState.jump}</span>
+                <button onclick="changeLineSub('jump', 1)" class="w-7 h-7 rounded bg-orange-500 text-white font-bold">+</button>
+              </div>
+              <button onclick="animateLineSub()" ${lineSubState.animating ? 'disabled' : ''} class="btn-playful px-4 py-2 rounded-xl bg-orange-500 text-white font-display font-bold text-sm ml-auto">
+                🐰 LOMPAT KE KIRI!
+              </button>
+            </div>
+
+            <div class="overflow-x-auto pb-2">
+              <div class="min-w-[660px] flex items-center justify-between bg-white p-3 rounded-2xl border border-slate-200">
+                ${numberLineNodes}
+              </div>
+            </div>
+
+            <div class="mt-3 text-center font-display font-bold text-lg text-slate-800">
+              Kalimat Matematika: <span class="px-3 py-1 rounded-xl bg-white border border-orange-300 text-orange-900">${lineSubState.start} − ${lineSubState.jump} = ${lineSubState.currentPos}</span>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function setSimSubType(type) {
+      simSubState.type = type;
+      renderCurrentPage();
+    }
+
+    function changeSimSub(field, delta) {
+      if (field === 'total') {
+        const next = simSubState.total + delta;
+        if (next >= 1 && next <= 20) {
+          simSubState.total = next;
+          if (simSubState.take > simSubState.total) simSubState.take = simSubState.total;
+          simSubState.taken = false;
+        }
+      } else {
+        const next = simSubState.take + delta;
+        if (next >= 0 && next <= simSubState.total) {
+          simSubState.take = next;
+          simSubState.taken = false;
+        }
+      }
+      renderCurrentPage();
+    }
+
+    function triggerTakeSim() {
+      simSubState.taken = true;
+      renderCurrentPage();
+    }
+
+    function changeLineSub(field, delta) {
+      if (lineSubState.animating) return;
+      if (field === 'start') {
+        const next = lineSubState.start + delta;
+        if (next >= 1 && next <= 20) {
+          lineSubState.start = next;
+          if (lineSubState.jump > lineSubState.start) lineSubState.jump = lineSubState.start;
+          lineSubState.currentPos = lineSubState.start;
+        }
+      } else {
+        const next = lineSubState.jump + delta;
+        if (next >= 0 && next <= lineSubState.start) {
+          lineSubState.jump = next;
+          lineSubState.currentPos = lineSubState.start;
+        }
+      }
+      renderCurrentPage();
+    }
+
+    function animateLineSub() {
+      if (lineSubState.animating) return;
+      lineSubState.animating = true;
+      lineSubState.currentPos = lineSubState.start;
+      renderCurrentPage();
+
+      let step = 0;
+      const targetSteps = lineSubState.jump;
+      if (targetSteps === 0) {
+        lineSubState.animating = false;
+        renderCurrentPage();
+        return;
+      }
+
+      const interval = setInterval(() => {
+        step++;
+        lineSubState.currentPos = lineSubState.start - step;
+        if (step >= targetSteps) {
+          clearInterval(interval);
+          lineSubState.animating = false;
+        }
+        renderCurrentPage();
+      }, 380);
+    }
+
+    // -------------------------------------------------------------------------
+    // HALAMAN 9: PENERAPAN DALAM KEHIDUPAN SEHARI-HARI (MENERAPKAN)
+    // -------------------------------------------------------------------------
+    function renderPage9() {
+      const sixSteps = [
+        "1. Baca soal dengan teliti",
+        "2. Temukan yang diketahui",
+        "3. Tentukan yang ditanyakan",
+        "4. Pilih tanda (+ atau −)",
+        "5. Tulis kalimat matematika",
+        "6. Hitung & tulis jawaban"
+      ];
+
+      return `
+        <div>
+          <div class="inline-block px-3.5 py-1 rounded-full bg-skysoft text-sky-900 font-bold text-xs mb-2">BAGIAN 5 • MENERAPKAN</div>
+          <h2 class="text-2xl sm:text-3xl font-display font-bold text-slate-800 mb-2">🏡 Matematika di Sekitar Kita</h2>
+          <p class="text-sm sm:text-base text-slate-600 mb-4">
+            Setiap hari kita menghitung benda di rumah dan di sekolah. Seperti menghitung pensil di kotak, buah di piring, atau kelereng saat bermain.
+          </p>
+
+          <!-- 6 Langkah Menyelesaikan Soal Cerita -->
+          <div class="p-4 rounded-3xl bg-lemonsoft/80 border-2 border-amber-300 mb-6">
+            <h3 class="font-display font-bold text-lg text-amber-950 mb-2.5">🪜 6 Langkah Mudah Menyelesaikan Soal Cerita:</h3>
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs sm:text-sm font-bold text-slate-800">
+              ${sixSteps.map(st => `<div class="p-2.5 rounded-xl bg-white border border-amber-200">${st}</div>`).join('')}
+            </div>
+          </div>
+
+          <!-- Contoh Soal Cerita 1: Penjumlahan -->
+          <div class="p-5 rounded-3xl bg-mintsoft/60 border-2 border-emerald-300 mb-5">
+            <div class="inline-block px-3 py-0.5 rounded-full bg-emerald-600 text-white text-xs font-bold mb-2">Contoh Soal Cerita 1 (Penjumlahan)</div>
+            <p class="text-base sm:text-lg font-bold text-slate-800 bg-white p-3.5 rounded-2xl border border-emerald-200 mb-3">
+              "Rani memiliki 9 kelereng hijau. Kakak memberi Rani 6 kelereng lagi. Berapa jumlah semua kelereng Rani sekarang?"
+            </p>
+            <div class="flex flex-wrap items-center justify-center gap-2 bg-white/80 p-3 rounded-2xl mb-3">
+              ${renderItems('marble', 9)}
+              <span class="font-display font-bold text-2xl text-emerald-600 px-1">+</span>
+              ${renderItems('marble', 6)}
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm bg-white p-3.5 rounded-2xl border border-emerald-200">
+              <div><strong>Diketahui:</strong> 9 kelereng dan diberi lagi 6 kelereng.</div>
+              <div><strong>Ditanyakan:</strong> Jumlah semua kelereng Rani.</div>
+              <div><strong>Pilih Tanda:</strong> Karena bertambah, gunakan tanda <strong>+</strong>.</div>
+              <div><strong>Kalimat Matematika:</strong> <span class="font-display font-bold text-emerald-700 text-base">9 + 6 = 15</span></div>
+              <div class="sm:col-span-2 text-emerald-900 font-bold bg-emerald-50 p-2 rounded-xl">
+                ✅ Jawaban: Jadi, jumlah semua kelereng Rani sekarang ada 15 kelereng.
+              </div>
+            </div>
+          </div>
+
+          <!-- Contoh Soal Cerita 2: Pengurangan -->
+          <div class="p-5 rounded-3xl bg-peachysoft/60 border-2 border-orange-300">
+            <div class="inline-block px-3 py-0.5 rounded-full bg-orange-500 text-white text-xs font-bold mb-2">Contoh Soal Cerita 2 (Pengurangan)</div>
+            <p class="text-base sm:text-lg font-bold text-slate-800 bg-white p-3.5 rounded-2xl border border-orange-200 mb-3">
+              "Di dalam kotak terdapat 14 pensil warna. Sebanyak 5 pensil dipinjam teman. Berapa sisa pensil warna di dalam kotak?"
+            </p>
+            <div class="flex flex-wrap items-center justify-center gap-1 bg-white/80 p-3 rounded-2xl mb-3">
+              ${renderItems('pencil', 14, 5)}
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm bg-white p-3.5 rounded-2xl border border-orange-200">
+              <div><strong>Diketahui:</strong> Ada 14 pensil, dipinjam 5 pensil.</div>
+              <div><strong>Ditanyakan:</strong> Sisa pensil di dalam kotak.</div>
+              <div><strong>Pilih Tanda:</strong> Karena diambil/berkurang, gunakan tanda <strong>−</strong>.</div>
+              <div><strong>Kalimat Matematika:</strong> <span class="font-display font-bold text-orange-700 text-base">14 − 5 = 9</span></div>
+              <div class="sm:col-span-2 text-orange-900 font-bold bg-orange-50 p-2 rounded-xl">
+                ✅ Jawaban: Jadi, sisa pensil warna di dalam kotak ada 9 pensil.
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // -------------------------------------------------------------------------
+    // HALAMAN 10: AKTIVITAS INTERAKTIF (BERLATIH)
+    // -------------------------------------------------------------------------
+    function renderPage10() {
+      return `
+        <div>
+          <div class="inline-block px-3.5 py-1 rounded-full bg-lemonsoft text-amber-900 font-bold text-xs mb-2">BAGIAN 6 • BERLATIH</div>
+          <h2 class="text-2xl sm:text-3xl font-display font-bold text-slate-800 mb-4">✏️ Aktivitas & Latihan Interaktif</h2>
+
+          <!-- AKTIVITAS 1: AYO MENGAMATI (HITUNG GAMBAR) -->
+          <div class="p-4 sm:p-5 rounded-3xl bg-skysoft/60 border-2 border-sky-200 mb-5">
+            <h3 class="font-display font-bold text-lg text-sky-950 mb-3">1. Ayo Mengamati! Hitung Banyak Gambar</h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+              ${ACT1_DATA.map((item, idx) => `
+                <div class="p-3.5 rounded-2xl bg-white border border-sky-200 flex flex-col justify-between">
+                  <div class="flex flex-wrap justify-center gap-1 mb-3">${renderItems(item.type, item.count)}</div>
+                  <div>
+                    <div class="flex justify-center gap-1.5">
+                      ${item.choices.map(ch => {
+                        const isPicked = item.userChoice === ch;
+                        const isRight = ch === item.answer;
+                        let cls = 'bg-slate-100 border-slate-300 text-slate-800';
+                        if (isPicked && isRight) cls = 'bg-emerald-500 border-emerald-600 text-white';
+                        else if (isPicked && !isRight) cls = 'bg-red-400 border-red-500 text-white';
+                        return `<button onclick="answerAct1(${idx}, ${ch})" class="btn-playful px-3.5 py-1.5 rounded-xl font-display font-bold text-base border-2 ${cls}">${ch}</button>`;
+                      }).join('')}
+                    </div>
+                    ${item.userChoice !== null ? `<div class="text-center text-xs font-bold mt-2 ${item.userChoice === item.answer ? 'text-emerald-700' : 'text-red-600'}">${item.userChoice === item.answer ? '✅ Tepat!' : '❌ Coba hitung lagi'}</div>` : ''}
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- AKTIVITAS 2: AYO MENCOBA (LENGKAPI HASIL & ANGKA YANG HILANG) -->
+          <div class="p-4 sm:p-5 rounded-3xl bg-mintsoft/60 border-2 border-emerald-200 mb-5">
+            <h3 class="font-display font-bold text-lg text-emerald-950 mb-3">2. Ayo Mencoba! Lengkapi Angka yang Hilang</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              ${ACT2_DATA.map((item, idx) => `
+                <div class="p-3.5 rounded-2xl bg-white border border-emerald-200 flex items-center justify-between gap-2">
+                  <div class="font-display font-bold text-lg sm:text-xl text-slate-800">
+                    ${item.textBefore}<span class="inline-block px-2.5 py-0.5 rounded-lg bg-amber-100 border border-amber-300 text-amber-900">${item.userChoice === item.answer ? item.answer : '?'}</span>${item.textAfter}
+                  </div>
+                  <div class="flex gap-1.5">
+                    ${item.choices.map(ch => {
+                      const isPicked = item.userChoice === ch;
+                      const isRight = ch === item.answer;
+                      let cls = 'bg-slate-100 border-slate-300 text-slate-800';
+                      if (isPicked && isRight) cls = 'bg-emerald-500 border-emerald-600 text-white';
+                      else if (isPicked && !isRight) cls = 'bg-red-400 border-red-500 text-white';
+                      return `<button onclick="answerAct2(${idx}, ${ch})" class="btn-playful px-3 py-1.5 rounded-xl font-display font-bold text-sm border-2 ${cls}">${ch}</button>`;
+                    }).join('')}
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- AKTIVITAS 3: AYO BERLATIH (COCOKKAN GAMBAR DENGAN KALIMAT MATEMATIKA) -->
+          <div class="p-4 sm:p-5 rounded-3xl bg-lemonsoft/70 border-2 border-amber-200 mb-5">
+            <h3 class="font-display font-bold text-lg text-amber-950 mb-3">3. Ayo Berlatih! Pilih Kalimat Matematika yang Sesuai</h3>
+            <div class="space-y-3">
+              ${ACT3_DATA.map((item, idx) => `
+                <div class="p-3.5 rounded-2xl bg-white border border-amber-200">
+                  <div class="text-sm font-bold text-slate-700 mb-2">${item.desc}:</div>
+                  <div class="mb-3">${item.visual()}</div>
+                  <div class="flex flex-wrap justify-center gap-2">
+                    ${item.choices.map(ch => {
+                      const isPicked = item.userChoice === ch;
+                      const isRight = ch === item.answer;
+                      let cls = 'bg-slate-100 border-slate-300 text-slate-800';
+                      if (isPicked && isRight) cls = 'bg-emerald-500 border-emerald-600 text-white';
+                      else if (isPicked && !isRight) cls = 'bg-red-400 border-red-500 text-white';
+                      return `<button onclick="answerAct3(${idx}, '${ch}')" class="btn-playful px-4 py-2 rounded-xl font-display font-bold text-base border-2 ${cls}">${ch}</button>`;
+                    }).join('')}
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- AKTIVITAS 4: AYO BERPIKIR (PILIH TANDA + ATAU −) -->
+          <div class="p-4 sm:p-5 rounded-3xl bg-peachysoft/60 border-2 border-orange-200">
+            <h3 class="font-display font-bold text-lg text-orange-950 mb-3">4. Ayo Berpikir! Pilih Tanda Tambah (+) atau Kurang (−)</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              ${ACT4_DATA.map((item, idx) => `
+                <div class="p-3.5 rounded-2xl bg-white border border-orange-200">
+                  <div class="text-xs font-bold text-slate-500 mb-1">${item.beforeLabel}</div>
+                  <div class="mb-2">${item.beforeVisual()}</div>
+                  <div class="text-xs font-bold text-slate-700 mb-1">${item.afterLabel}</div>
+                  <div class="mb-3">${item.afterVisual()}</div>
+                  <div class="flex items-center justify-between bg-slate-50 p-2.5 rounded-xl border">
+                    <span class="font-display font-bold text-lg text-slate-800">${item.equation.replace('[ ? ]', item.userChoice === item.answer ? item.answer : '[ ? ]')}</span>
+                    <div class="flex gap-2">
+                      ${['+', '−'].map(op => {
+                        const isPicked = item.userChoice === op;
+                        const isRight = op === item.answer;
+                        let cls = 'bg-white border-slate-300 text-slate-800';
+                        if (isPicked && isRight) cls = 'bg-emerald-500 border-emerald-600 text-white';
+                        else if (isPicked && !isRight) cls = 'bg-red-400 border-red-500 text-white';
+                        return `<button onclick="answerAct4(${idx}, '${op}')" class="btn-playful w-10 h-10 rounded-xl font-display font-bold text-xl border-2 ${cls}">${op}</button>`;
+                      }).join('')}
+                    </div>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function answerAct1(idx, val) {
+      ACT1_DATA[idx].userChoice = val;
+      renderCurrentPage();
+    }
+    function answerAct2(idx, val) {
+      ACT2_DATA[idx].userChoice = val;
+      renderCurrentPage();
+    }
+    function answerAct3(idx, val) {
+      ACT3_DATA[idx].userChoice = val;
+      renderCurrentPage();
+    }
+    function answerAct4(idx, val) {
+      ACT4_DATA[idx].userChoice = val;
+      renderCurrentPage();
+    }
+
+    // -------------------------------------------------------------------------
+    // HALAMAN 11: EVALUASI PEMBELAJARAN & KUNCI JAWABAN GURU
+    // -------------------------------------------------------------------------
+    function renderPage11() {
+      const answeredCount = quizAnswers.filter(a => a !== null).length;
+      const correctCount = quizAnswers.reduce((acc, ans, idx) => acc + (ans === QUIZ_QUESTIONS[idx].correct ? 1 : 0), 0);
+      const score = correctCount * 10;
+
+      return `
+        <div>
+          <div class="inline-block px-3.5 py-1 rounded-full bg-peachysoft text-orange-900 font-bold text-xs mb-2">BAGIAN 6 • EVALUASI</div>
+          <h2 class="text-2xl sm:text-3xl font-display font-bold text-slate-800 mb-2">🏆 Evaluasi Pembelajaran</h2>
+          <p class="text-sm sm:text-base text-slate-600 mb-4">
+            Pilih jawaban yang paling tepat (A, B, atau C) pada 10 soal di bawah ini, lalu tekan tombol <strong>PERIKSA NILAI SAYA</strong>!
+          </p>
+
+          <!-- Kartu Hasil Skor (Muncul setelah dikirim) -->
+          ${quizSubmitted ? `
+            <div class="p-6 rounded-3xl bg-gradient-to-r from-emerald-500 to-teal-500 text-white mb-6 shadow-lg animate-pop text-center">
+              <div class="text-4xl mb-1">${score >= 80 ? '🌟🏆🌟' : (score >= 60 ? '👏😊👏' : '💪📚💪')}</div>
+              <h3 class="font-display font-bold text-2xl sm:text-3xl">Nilai Kamu: ${score} / 100</h3>
+              <p class="text-sm sm:text-base mt-1 text-emerald-50">
+                Kamu menjawab benar <strong>${correctCount}</strong> dari <strong>${QUIZ_QUESTIONS.length}</strong> soal!
+              </p>
+              <button onclick="resetQuiz()" class="btn-playful mt-4 px-5 py-2 rounded-xl bg-white text-emerald-800 font-display font-bold text-sm">
+                🔄 Ulangi Evaluasi
+              </button>
+            </div>
+          ` : ''}
+
+          <!-- Daftar 10 Soal Pilihan Ganda -->
+          <div class="space-y-4 mb-6">
+            ${QUIZ_QUESTIONS.map((qItem, qIdx) => {
+              const userAns = quizAnswers[qIdx];
+              return `
+                <div class="p-4 sm:p-5 rounded-3xl bg-white border-2 ${quizSubmitted ? (userAns === qItem.correct ? 'border-emerald-400 bg-mintsoft/30' : 'border-red-300 bg-red-50/30') : 'border-slate-200'}">
+                  <div class="font-bold text-base text-slate-800 mb-2">${qItem.q}</div>
+                  ${qItem.visual ? qItem.visual() : ''}
+                  <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 mt-2">
+                    ${qItem.options.map((opt, optIdx) => {
+                      let btnStyle = 'bg-slate-50 border-slate-200 text-slate-800 hover:bg-skysoft';
+                      if (quizSubmitted) {
+                        if (optIdx === qItem.correct) btnStyle = 'bg-emerald-500 border-emerald-600 text-white';
+                        else if (optIdx === userAns && userAns !== qItem.correct) btnStyle = 'bg-red-500 border-red-600 text-white';
+                      } else if (userAns === optIdx) {
+                        btnStyle = 'bg-sky-500 border-sky-600 text-white';
+                      }
+                      return `
+                        <button onclick="selectQuizOption(${qIdx}, ${optIdx})" class="btn-playful p-3 rounded-2xl border-2 text-left font-bold text-sm sm:text-base transition ${btnStyle}">
+                          ${opt}
+                        </button>
+                      `;
+                    }).join('')}
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+
+          <!-- Tombol Periksa Nilai -->
+          <div class="flex flex-wrap items-center justify-between gap-3 p-4 rounded-2xl bg-skysoft border border-sky-200 mb-6">
+            <span class="text-sm font-bold text-sky-950">Terjawab: ${answeredCount} / ${QUIZ_QUESTIONS.length} soal</span>
+            <button onclick="submitQuiz()" class="btn-playful px-6 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-display font-bold text-base">
+              ✅ PERIKSA NILAI SAYA
+            </button>
+          </div>
+
+          <!-- Panel Kunci Jawaban Khusus Guru -->
+          <div class="p-4 rounded-3xl bg-slate-100 border-2 border-slate-300">
+            <div class="flex items-center justify-between">
+              <span class="font-display font-bold text-base text-slate-800">🔑 Kunci Jawaban & Pemetaan Tujuan (Khusus Guru)</span>
+              <button onclick="toggleTeacherKey()" class="px-4 py-1.5 rounded-xl bg-slate-700 text-white text-xs font-bold">
+                ${showTeacherKey ? 'Sembunyikan' : 'Tampilkan Kunci'}
+              </button>
+            </div>
+            ${showTeacherKey ? `
+              <div class="mt-3 pt-3 border-t border-slate-300 grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs sm:text-sm">
+                ${QUIZ_QUESTIONS.map((qItem, idx) => `
+                  <div class="p-2 rounded-xl bg-white border">
+                    <strong>No. ${idx + 1}:</strong> ${qItem.options[qItem.correct]} <span class="text-slate-500">(${qItem.tp})</span>
+                  </div>
+                `).join('')}
+              </div>
+            ` : ''}
+          </div>
+        </div>
+      `;
+    }
+
+    function selectQuizOption(qIdx, optIdx) {
+      if (quizSubmitted) return;
+      quizAnswers[qIdx] = optIdx;
+      renderCurrentPage();
+    }
+
+    function submitQuiz() {
+      const unanswered = quizAnswers.filter(a => a === null).length;
+      if (unanswered > 0) {
+        showFeedbackModal("📝", "Belum Lengkap!", `Masih ada ${unanswered} soal yang belum kamu pilih jawabannya. Ayo lengkapi dulu semua nomor 1 sampai 10 ya!`);
+        return;
+      }
+      quizSubmitted = true;
+      renderCurrentPage();
+    }
+
+    function resetQuiz() {
+      quizAnswers = new Array(QUIZ_QUESTIONS.length).fill(null);
+      quizSubmitted = false;
+      renderCurrentPage();
+    }
+
+    function toggleTeacherKey() {
+      showTeacherKey = !showTeacherKey;
+      renderCurrentPage();
+    }
+
+    // -------------------------------------------------------------------------
+    // HALAMAN 12: PENUTUP (RANGKUMAN, REFLEKSI, GLOSARIUM, DAFTAR PUSTAKA, E-MODUL)
+    // -------------------------------------------------------------------------
+    function renderPage12() {
+      const moods = [
+        { id: 'senang', emoji: '😄', label: 'Sangat Senang!' },
+        { id: 'paham', emoji: '😊', label: 'Sudah Paham' },
+        { id: 'berlatih', emoji: '🤔', label: 'Ingin Berlatih Lagi' }
+      ];
+
+      const checkItems = [
+        "Saya dapat membilang dan mengenal bilangan 1 sampai 20.",
+        "Saya memahami penjumlahan (+) sebagai menggabungkan benda.",
+        "Saya memahami pengurangan (−) sebagai mengambil sebagian benda.",
+        "Saya dapat menyelesaikan soal cerita penjumlahan dan pengurangan."
+      ];
+
+      return `
+        <div>
+          <div class="inline-block px-3.5 py-1 rounded-full bg-mintsoft text-emerald-900 font-bold text-xs mb-2">BAGIAN 7 • PENUTUP & MEREFLEKSIKAN</div>
+          <h2 class="text-2xl sm:text-3xl font-display font-bold text-slate-800 mb-4">📘 Rangkuman & Refleksi Belajar</h2>
+
+          <!-- 1. RANGKUMAN MATERI -->
+          <div class="p-4 sm:p-5 rounded-3xl bg-skysoft/70 border-2 border-sky-200 mb-5">
+            <h3 class="font-display font-bold text-lg text-sky-950 mb-2">📌 Rangkuman Materi</h3>
+            <ul class="space-y-1.5 text-sm sm:text-base text-slate-800 list-disc list-inside">
+              <li>Bilangan cacah <strong>1 sampai 20</strong> dapat ditunjukkan dengan banyak benda konkret.</li>
+              <li><strong>Penjumlahan (+)</strong> adalah menggabungkan dua kelompok benda sehingga jumlahnya bertambah.</li>
+              <li><strong>Pengurangan (−)</strong> adalah mengambil sebagian benda sehingga sisanya berkurang.</li>
+              <li>Tanda <strong>(=)</strong> dibaca <em>sama dengan</em> untuk menunjukkan hasil perhitungan.</li>
+            </ul>
+          </div>
+
+          <!-- 2. REFLEKSI PEMBELAJARAN INTERAKTIF -->
+          <div class="p-4 sm:p-5 rounded-3xl bg-lemonsoft/80 border-2 border-amber-300 mb-5">
+            <h3 class="font-display font-bold text-lg text-amber-950 mb-2">🪞 Refleksi Diri: Bagaimana Perasaanmu Belajar Hari Ini?</h3>
+            <div class="flex flex-wrap gap-2.5 mb-4">
+              ${moods.map(m => `
+                <button onclick="setReflectionMood('${m.id}')" class="btn-playful px-4 py-2.5 rounded-2xl border-2 font-bold text-sm flex items-center gap-2 ${reflectionState.mood === m.id ? 'bg-amber-400 border-amber-600 text-amber-950' : 'bg-white border-amber-200 text-slate-700'}">
+                  <span class="text-2xl">${m.emoji}</span>
+                  <span>${m.label}</span>
+                </button>
+              `).join('')}
+            </div>
+
+            <div class="text-sm font-bold text-slate-800 mb-2">Beri tanda centang (✓) pada hal yang sudah kamu kuasai:</div>
+            <div class="space-y-2">
+              ${checkItems.map((txt, i) => `
+                <button onclick="toggleReflectionCheck(${i})" class="w-full text-left p-2.5 rounded-xl bg-white border ${reflectionState.checks[i] ? 'border-emerald-500 bg-emerald-50' : 'border-slate-200'} flex items-center gap-2.5 text-sm font-semibold text-slate-700">
+                  <span class="w-6 h-6 rounded-lg flex items-center justify-center font-bold ${reflectionState.checks[i] ? 'bg-emerald-500 text-white' : 'bg-slate-200 text-slate-500'}">✓</span>
+                  <span>${txt}</span>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- 3. GLOSARIUM & DAFTAR PUSTAKA -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+            <div class="p-4 rounded-3xl bg-white border-2 border-slate-200">
+              <h3 class="font-display font-bold text-base text-slate-800 mb-2">📖 Glosarium</h3>
+              <dl class="space-y-1.5 text-xs sm:text-sm text-slate-700">
+                <div><strong>Bilangan Cacah:</strong> Bilangan bulat mulai dari 0, 1, 2, 3, dan seterusnya.</div>
+                <div><strong>Penjumlahan:</strong> Proses menggabungkan dua kelompok bilangan atau benda.</div>
+                <div><strong>Pengurangan:</strong> Proses mengambil sebagian bilangan atau benda dari kelompok awal.</div>
+                <div><strong>Garis Bilangan:</strong> Garis lurus berisi urutan bilangan yang berjarak sama.</div>
+                <div><strong>Sisa:</strong> Banyak benda yang tertinggal setelah sebagian diambil.</div>
+              </dl>
+            </div>
+
+            <div class="p-4 rounded-3xl bg-white border-2 border-slate-200">
+              <h3 class="font-display font-bold text-base text-slate-800 mb-2">📚 Daftar Pustaka</h3>
+              <ul class="space-y-2 text-xs sm:text-sm text-slate-700 list-disc list-inside">
+                <li>Kementerian Pendidikan, Kebudayaan, Riset, dan Teknologi Republik Indonesia. (2022). <em>Capaian Pembelajaran Mata Pelajaran Matematika Fase A–F</em>. Jakarta: Badan Standar, Kurikulum, dan Asesmen Pendidikan.</li>
+                <li>Kementerian Pendidikan, Kebudayaan, Riset, dan Teknologi Republik Indonesia. (2022). <em>Matematika untuk SD/MI Kelas I</em>. Jakarta: Pusat Perbukuan Kemendikbudristek.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- 4. INTEGRASI E-MODUL FLIPBOOK: YUK, BELAJAR BERSAMA E-MODUL! -->
+          <div class="p-5 sm:p-6 rounded-3xl bg-gradient-to-br from-skysoft via-white to-mintsoft border-2 border-sky-300 shadow-md">
+            <div class="flex flex-col sm:flex-row items-center gap-5">
+              <!-- Ilustrasi SVG Tablet / Buku Digital Interaktif -->
+              <div class="w-28 h-28 shrink-0 flex items-center justify-center bg-white rounded-3xl border-2 border-sky-200 p-2 shadow-sm">
+                <svg viewBox="0 0 100 100" class="w-full h-full">
+                  <rect x="18" y="10" width="64" height="80" rx="10" fill="#0284C7"/>
+                  <rect x="23" y="16" width="54" height="64" rx="6" fill="#E0F2FE"/>
+                  <path d="M50 24 L50 72 M50 24 C40 21, 30 22, 27 25 L27 71 C30 68, 40 68, 50 72 M50 24 C60 21, 70 22, 73 25 L73 71 C70 68, 60 68, 50 72" fill="#FFFFFF" stroke="#38BDF8" stroke-width="2"/>
+                  <circle cx="50" cy="84" r="3" fill="#BAE6FD"/>
+                </svg>
+              </div>
+
+              <div class="flex-1 text-center sm:text-left">
+                <div class="inline-block px-3 py-0.5 rounded-full bg-amber-300 text-amber-950 font-bold text-xs mb-1">
+                  MEDIA PEMBELAJARAN PENDAMPING
+                </div>
+                <h3 class="font-display font-bold text-xl sm:text-2xl text-slate-800">
+                  YUK, BELAJAR BERSAMA E-MODUL!
+                </h3>
+                <p class="font-display font-bold text-base text-sky-700 mt-0.5">
+                  E-Modul Digital: Petualangan Angka
+                </p>
+                <p class="text-xs sm:text-sm text-slate-600 mt-1 mb-4 leading-relaxed">
+                  Ingin memperkaya latihan membaca dan berhitung secara interaktif? Kamu juga dapat membuka e-modul flipbook pendamping <strong>Petualangan Angka</strong> melalui tombol di bawah ini.
+                </p>
+
+                <!-- Tombol Utama Membuka E-Modul Flipbook -->
+                <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2.5">
+                  <button onclick="openEmodulFlipbook()" class="btn-playful px-5 py-3 rounded-2xl bg-sky-600 hover:bg-sky-700 text-white font-display font-bold text-sm sm:text-base flex items-center gap-2">
+                    <span>📱</span>
+                    <span>BUKA E-MODUL PETUALANGAN ANGKA</span>
+                  </button>
+                  <button onclick="toggleFlipbookEditor()" class="px-3.5 py-2.5 rounded-xl bg-white hover:bg-slate-100 text-slate-600 border border-slate-300 text-xs font-bold">
+                    ⚙️ Atur Tautan (Guru)
+                  </button>
+                </div>
+
+                <!-- Panel Pengaturan Cepat Tautan Flipbook oleh Guru -->
+                <div id="flipbook-url-editor" class="hidden mt-3 p-3 rounded-2xl bg-white border border-sky-200 text-left">
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Tempelkan Tautan Flipbook "Petualangan Angka":</label>
+                  <div class="flex gap-2">
+                    <input id="flipbook-url-input" type="url" placeholder="Contoh: https://online.fliphtml5.com/..." value="${FLIPBOOK_URL}" class="flex-1 px-3 py-1.5 rounded-xl border border-slate-300 text-xs sm:text-sm focus:outline-none focus:border-sky-500" />
+                    <button onclick="saveFlipbookUrl()" class="px-4 py-1.5 rounded-xl bg-emerald-500 text-white font-bold text-xs">Simpan</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function setReflectionMood(moodId) {
+      reflectionState.mood = moodId;
+      renderCurrentPage();
+    }
+
+    function toggleReflectionCheck(idx) {
+      reflectionState.checks[idx] = !reflectionState.checks[idx];
+      renderCurrentPage();
+    }
+
+    function toggleFlipbookEditor() {
+      const el = document.getElementById('flipbook-url-editor');
+      if (el) el.classList.toggle('hidden');
+    }
+
+    function saveFlipbookUrl() {
+      const input = document.getElementById('flipbook-url-input');
+      if (input) {
+        FLIPBOOK_URL = input.value.trim();
+        showFeedbackModal("✅", "Tautan Tersimpan!", FLIPBOOK_URL ? "Tautan E-Modul Petualangan Angka berhasil disimpan dan siap dibuka." : "Tautan dikosongkan.");
+      }
+    }
+
+    function openEmodulFlipbook() {
+      if (FLIPBOOK_URL && FLIPBOOK_URL.trim() !== "") {
+        window.open(FLIPBOOK_URL.trim(), '_blank', 'noopener,noreferrer');
+      } else {
+        showFeedbackModal(
+          "🔗",
+          "Tautan Flipbook Siap Ditambahkan",
+          "Tautan E-Modul 'Petualangan Angka' belum dimasukkan. Guru dapat menekan tombol '⚙️ Atur Tautan (Guru)' di sebelah kanan atau mengisi variabel FLIPBOOK_URL di dalam kode file ini."
+        );
+      }
+    }
+
+    // =========================================================================
+    // 8. FUNGSI NAVIGASI HALAMAN, DAFTAR ISI, & MODAL
+    // =========================================================================
+    function goToPage(pageNum) {
+      if (pageNum < 1 || pageNum > totalPages) return;
+      currentPage = pageNum;
+      toggleTocModal(false);
+      renderCurrentPage();
+    }
+
+    function nextPage() {
+      if (currentPage < totalPages) {
+        currentPage++;
+        renderCurrentPage();
+      }
+    }
+
+    function prevPage() {
+      if (currentPage > 1) {
+        currentPage--;
+        renderCurrentPage();
+      }
+    }
+
+    function updateNavigationUI() {
+      document.getElementById('page-indicator').textContent = `${currentPage} / ${totalPages}`;
+      document.getElementById('sheet-footer-num').textContent = `Halaman ${currentPage} dari ${totalPages}`;
+      
+      const progressPct = (currentPage / totalPages) * 100;
+      document.getElementById('top-progress-bar').style.width = `${progressPct}%`;
+
+      document.getElementById('btn-prev').disabled = currentPage === 1;
+      document.getElementById('btn-next').disabled = currentPage === totalPages;
+
+      // Update titik halaman cepat di footer
+      const dotsContainer = document.getElementById('page-dots');
+      dotsContainer.innerHTML = PAGES_META.map(p => `
+        <button onclick="goToPage(${p.num})" title="Halaman ${p.num}: ${p.title}" class="h-2.5 rounded-full transition-all ${p.num === currentPage ? 'w-7 bg-sky-500' : 'w-2.5 bg-slate-300 hover:bg-slate-400'}"></button>
+      `).join('');
+    }
+
+    function toggleTocModal(show) {
+      const modal = document.getElementById('toc-modal');
+      if (show) {
+        const list = document.getElementById('toc-list');
+        list.innerHTML = PAGES_META.map(p => `
+          <button onclick="goToPage(${p.num})" class="w-full p-3 rounded-2xl border-2 text-left flex items-center justify-between gap-3 transition ${p.num === currentPage ? 'bg-skysoft border-sky-400' : 'bg-white border-slate-200 hover:border-sky-300'}">
+            <div class="flex items-center gap-3">
+              <span class="w-8 h-8 rounded-xl bg-slate-800 text-white font-display font-bold text-sm flex items-center justify-center shrink-0">${p.num}</span>
+              <span class="font-display font-bold text-sm sm:text-base text-slate-800">${p.title}</span>
+            </div>
+            <span class="px-2.5 py-1 rounded-full text-xs font-bold ${p.color} shrink-0">${p.badge}</span>
+          </button>
+        `).join('');
+        modal.classList.remove('hidden');
+      } else {
+        modal.classList.add('hidden');
+      }
+    }
+
+    function showFeedbackModal(emoji, title, body) {
+      document.getElementById('modal-emoji').textContent = emoji;
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-body').textContent = body;
+      document.getElementById('feedback-modal').classList.remove('hidden');
+    }
+
+    function closeFeedbackModal() {
+      document.getElementById('feedback-modal').classList.add('hidden');
+    }
+
+    // Dukungan Navigasi Keyboard Panah Kiri / Kanan
+    document.addEventListener('keydown', (e) => {
+      if (e.target.tagName === 'INPUT') return;
+      if (e.key === 'ArrowRight') nextPage();
+      if (e.key === 'ArrowLeft') prevPage();
+    });
+
+    // Inisialisasi Halaman Pertama saat Dokumen Siap
+    window.addEventListener('DOMContentLoaded', () => {
+      renderCurrentPage();
+    });
+  </script>
+</body>
+</html>
